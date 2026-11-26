@@ -10,6 +10,7 @@ import {
   localizedMediaType,
   mediaCountries,
   mediaStatuses,
+  pendingMediaStatuses,
 } from '../../shared/constants/media.constants';
 import {
   CoverImage,
@@ -225,6 +226,14 @@ export const getMediaTypeProgressLiteral = (mediaType: MediaType) => {
 
 export const getMediaLength = (media: Media) => {
   return isAnime(media) ? (media as Anime).episodes : (media as Manga).chapters;
+};
+
+export const getMediaStatusColor = (status: MediaStatus) => {
+  return pendingMediaStatuses.includes(status)
+    ? 'orange'
+    : status === MediaStatus.CANCELLED
+      ? 'red'
+      : 'blue';
 };
 
 export const hasScore = (media: Media) => {

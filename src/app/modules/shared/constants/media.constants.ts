@@ -22,6 +22,11 @@ export const mediaStatuses = [
   MediaStatus.RELEASING,
 ];
 
+export const pendingMediaStatuses = [
+  MediaStatus.NOT_YET_RELEASED,
+  MediaStatus.RELEASING,
+];
+
 export const mediaSources = [
   MediaSource.ANIME,
   MediaSource.DOUJINSHI,

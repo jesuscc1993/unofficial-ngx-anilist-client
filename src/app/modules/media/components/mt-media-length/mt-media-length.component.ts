@@ -1,9 +1,11 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 
+import { pendingMediaStatuses } from '../../../shared/constants/media.constants';
 import { ListEntry } from '../../../shared/types/anilist/listEntry.types';
 import { Anime, Manga, Media } from '../../../shared/types/anilist/media.types';
 import {
   getMediaLength,
+  getMediaStatusColor,
   getMediaTypeProgressLiteral,
   isAnime,
 } from '../../domain/media.domain';
@@ -31,12 +33,17 @@ export class MtMediaLengthComponent implements OnChanges {
   manga?: Manga;
   length?: number;
   progress?: number;
+  pillColor?: string;
+  unfinishedMedia?: boolean;
   lengthText = '';
   smallText = false;
 
   ngOnChanges(changes: SimpleChanges) {
     this.anime = isAnime(this.media) ? (this.media as Anime) : undefined;
     this.manga = isAnime(this.media) ? undefined : (this.media as Manga);
+
+    this.unfinishedMedia = pendingMediaStatuses.includes(this.media.status);
+    this.pillColor = getMediaStatusColor(this.media.status);
 
     this.length = this.getMediaLength(this.media);
 

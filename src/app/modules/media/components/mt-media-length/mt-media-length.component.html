@@ -1,5 +1,5 @@
-@if (lengthText) {
-  <div [class]="isPill ? 'pill blue' : ''" matTooltipPosition="above">
+<div [class]="isPill ? 'pill ' + pillColor : ''">
+  @if (lengthText) {
     <span [class.bold]="progress === length">
       <span
         [class.small-text]="smallText"
@@ -14,5 +14,11 @@
         </sup>
       }
     </span>
-  </div>
-}
+  } @else if (unfinishedMedia) {
+    <mt-icon
+      name="clock"
+      matTooltipPosition="above"
+      [matTooltip]="lengthText || null"
+    ></mt-icon>
+  }
+</div>
