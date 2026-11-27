@@ -1,5 +1,9 @@
 @if (media?.countryOfOrigin && media.countryOfOrigin !== 'JP') {
-  <sup [matTooltip]="'media.countryOfOrigin' | translate">
-    {{ media.countryOfOrigin }}
-  </sup>
+  @if (showFlag) {
+    <mt-flag [country]="media.countryOfOrigin"></mt-flag>
+  } @else {
+    <sup [matTooltip]="'media.countryOfOrigin' | translate">
+      {{ media.countryOfOrigin }}
+    </sup>
+  }
 }

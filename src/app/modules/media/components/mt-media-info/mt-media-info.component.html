@@ -75,15 +75,6 @@
             </div>
           </div>
         }
-        @if (media.format?.length) {
-          <div class="property-value-pair flex-box">
-            <div class="property">{{ 'media.format' | translate }}</div>
-            <div class="value">
-              {{ 'media.formatValues.' + media.format | translate }}
-              <mt-media-country [media]="media"></mt-media-country>
-            </div>
-          </div>
-        }
         @if (media.status?.length) {
           <div class="property-value-pair flex-box">
             <div class="property">{{ 'generic.status' | translate }}</div>

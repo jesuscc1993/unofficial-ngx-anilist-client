@@ -10,4 +10,5 @@ import { Media } from '../../../shared/types/anilist/media.types';
 })
 export class MtMediaCountryComponent {
   @Input() media!: Media;
+  @Input() showFlag = true;
 }

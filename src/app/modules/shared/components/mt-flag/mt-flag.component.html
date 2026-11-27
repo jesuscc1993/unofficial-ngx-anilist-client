@@ -1,0 +1,9 @@
+@if (country) {
+  <img
+    [alt]="'country.' + country | translate"
+    [matTooltip]="'country.' + country | translate"
+    [src]="'/assets/pictures/vectorial/flags/' + country.toLowerCase() + '.svg'"
+    class="flag"
+    matTooltipPosition="above"
+  />
+}

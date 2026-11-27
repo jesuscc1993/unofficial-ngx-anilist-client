@@ -19,6 +19,7 @@ import { MtModalHeaderComponent } from './components/modal/mt-modal-header/mt-mo
 import { MtModalComponent } from './components/modal/mt-modal/mt-modal.component';
 import { MtAlertComponent } from './components/mt-alert/mt-alert.component';
 import { MtChipComponent } from './components/mt-chip/mt-chip.component';
+import { MtFlagComponent } from './components/mt-flag/mt-flag.component';
 import { MtFooterComponent } from './components/mt-footer/mt-footer.component';
 import { MtHeaderSelectComponent } from './components/mt-header-select/mt-header-select.component';
 import { MtHeaderComponent } from './components/mt-header/mt-header.component';
@@ -36,6 +37,7 @@ const declarations = [
   FaIconComponent,
   MtAlertComponent,
   MtChipComponent,
+  MtFlagComponent,
   MtFooterComponent,
   MtHeaderComponent,
   MtHeaderSelectComponent,
