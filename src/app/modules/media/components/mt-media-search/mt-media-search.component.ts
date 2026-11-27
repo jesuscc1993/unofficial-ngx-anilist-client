@@ -163,8 +163,9 @@ export class MtMediaSearchComponent
 
   clearFilters(event?: Event) {
     this.preventDefault(event);
-    this.setupForm();
+    this.searchForm.reset();
     this.updateQueryParams();
+    this.search(1, this.pagination?.perPage || pageSizeOptions[0]);
   }
 
   search(pageIndex = 1, perPage = this.pagination?.perPage || 0) {
@@ -304,13 +305,12 @@ export class MtMediaSearchComponent
     this.router.navigate([], { relativeTo: this.activatedRoute, queryParams });
   }
 
-  private isSet(
-    variable?: string | number | null
-  ): variable is string | number {
+  private isSet<T>(variable: T): variable is NonNullable<T> {
     return (
       variable !== undefined &&
       variable !== null &&
-      (typeof variable !== 'string' || variable.length !== 0)
+      ((typeof variable !== 'string' && !Array.isArray(variable)) ||
+        variable.length > 0)
     );
   }
 
