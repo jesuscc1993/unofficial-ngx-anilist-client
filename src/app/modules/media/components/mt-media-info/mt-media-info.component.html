@@ -99,13 +99,11 @@
             <div class="property">{{ 'media.staff' | translate }}</div>
             <div class="value text-ellipsis">
               @for (staff of manga?.staff.edges; track staff) {
-                @if (staff.role && staffRoles?.includes(staff.role!)) {
-                  <div [matTooltip]="staff.role">
-                    <!-- {{ staff.role.toLowerCase().includes('art') ? '🎨' : '' }} -->
-                    <!-- {{ staff.role.toLowerCase().includes('story') ? '✍️' : '' }} -->
-                    {{ staff.node.name.full }}
-                  </div>
-                }
+                <div [matTooltip]="staff.role">
+                  <!-- {{ staff.role.toLowerCase().includes('art') ? '🎨' : '' }} -->
+                  <!-- {{ staff.role.toLowerCase().includes('story') ? '✍️' : '' }} -->
+                  {{ staff.node.name.full }}
+                </div>
               }
             </div>
           </div>

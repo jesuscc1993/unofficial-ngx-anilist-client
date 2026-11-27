@@ -3,7 +3,10 @@ import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
 
 import { AniListApi } from '../../shared/api/api';
-import { relatedMediaRelationTypes } from '../../shared/constants/media.constants';
+import {
+  relatedMediaRelationTypes,
+  staffRoles,
+} from '../../shared/constants/media.constants';
 import {
   ListEntry,
   ListEntryStatus,
@@ -208,9 +211,15 @@ export class MediaApi extends AniListApi {
   }
 
   protected _processMedia(media: Media): Media {
-    const populatedMedia = { ...media };
+    const populatedMedia: Media = { ...media };
 
-    if (media.description) {
+    if ('staff' in media && 'staff' in populatedMedia) {
+      populatedMedia.staff.edges = media.staff.edges.filter(
+        ({ role }) => role && staffRoles.includes(role)
+      );
+    }
+
+    if ('description' in media) {
       populatedMedia.description = media.description
         .replace(/\s*\(\s*Source:\s*.*?\s*\)/, '')
         .replace(/(?:<br\s*\/?>\s*){3,}/gi, '<br><br>');

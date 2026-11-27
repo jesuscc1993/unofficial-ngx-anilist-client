@@ -15,7 +15,6 @@ import { AnimeCommands } from '../../../anime/commands/anime.commands';
 import { getFormattedAnimeDuration } from '../../../anime/domain/anime.domain';
 import { MangaCommands } from '../../../manga/commands/manga.commands';
 import { WithObservableOnDestroy } from '../../../shared/components/with-observable-on-destroy/with-observable-on-destroy.component';
-import { staffRoles } from '../../../shared/constants/media.constants';
 import { Anime, Manga, Media } from '../../../shared/types/anilist/media.types';
 import { PageInfo } from '../../../shared/types/anilist/pageInfo.types';
 import { MediaCommands } from '../../commands/media.commands';
@@ -48,8 +47,6 @@ export class MtMediaInfoComponent
   @Input() fullDetail? = true;
   @Input() media!: Media;
   @Input() showAsColumns?: boolean;
-
-  readonly staffRoles = staffRoles;
 
   readonly getFormattedAnimeDuration = getFormattedAnimeDuration;
   readonly getFormattedFuzzyDate = getFormattedFuzzyDate;
