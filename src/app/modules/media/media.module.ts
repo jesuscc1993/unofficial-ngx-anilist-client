@@ -8,7 +8,6 @@ import { MtGenresOverviewComponent } from './components/mt-genres-overview/mt-ge
 import { MtListEntryGridComponent } from './components/mt-list-entries-grid/mt-list-entries-grid.component';
 import { MtListRelatedMediaComponent } from './components/mt-list-related-media/mt-list-related-media.component';
 import { MtMediaActionsComponent } from './components/mt-media-actions/mt-media-actions.component';
-import { MtMediaCountryFlagComponent } from './components/mt-media-country-flag/mt-media-country-flag.component';
 import { MtMediaCountryComponent } from './components/mt-media-country/mt-media-country.component';
 import { MtMediaCoverComponent } from './components/mt-media-cover/mt-media-cover.component';
 import { MtMediaDetailComponent } from './components/mt-media-detail/mt-media-detail.component';
@@ -33,7 +32,6 @@ const declarations = [
   MtListRelatedMediaComponent,
   MtMediaActionsComponent,
   MtMediaCountryComponent,
-  MtMediaCountryFlagComponent,
   MtMediaCoverComponent,
   MtMediaDashboardComponent,
   MtMediaDetailComponent,
