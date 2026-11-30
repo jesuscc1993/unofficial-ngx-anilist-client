@@ -125,6 +125,22 @@ export class MtMediaFiltersComponent {
     this.dismiss();
   };
 
+  clearFilters = () => {
+    this.filterForm.reset({
+      countryIn: [],
+      countryNotIn: [],
+      entryStatusIn: [],
+      entryStatusNotIn: [],
+      formatIn: [],
+      formatNotIn: [],
+      mediaStatusIn: [],
+      mediaStatusNotIn: [],
+      scoreGreaterThan: null,
+      scoreSmallerThan: null,
+    });
+    this.submit();
+  };
+
   dismiss = () => {
     this.dialogRef.close();
   };

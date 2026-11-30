@@ -86,20 +86,12 @@ html {
     }
 
     .buttons-container {
-      $horizontalButtonMargin: $spacing-2xs;
       display: flex;
       justify-content: center;
-
-      &.float-left {
-        margin-left: (-$horizontalButtonMargin);
-      }
-      &.float-right {
-        margin-right: (-$horizontalButtonMargin);
-      }
+      gap: $spacing-md;
 
       button {
-        margin-left: $horizontalButtonMargin;
-        margin-right: $horizontalButtonMargin;
+        min-width: 25%;
       }
     }
   }
