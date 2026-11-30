@@ -55,7 +55,9 @@ export class AppComponent implements OnInit {
   }
 
   private onError(error: Error) {
+    console.error(error);
     this.error = error;
+
     return of();
   }
 }

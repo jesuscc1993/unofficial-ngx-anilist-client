@@ -20,7 +20,7 @@ export interface MediaData {
   averageScore?: number;
   countryOfOrigin?: MediaCountry;
   coverImage: CoverImage;
-  description: string;
+  description?: string;
   endDate?: FuzzyDate;
   format: MediaFormat;
   genres: string[];

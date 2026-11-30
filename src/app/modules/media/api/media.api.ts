@@ -221,8 +221,8 @@ export class MediaApi extends AniListApi {
 
     if ('description' in media) {
       populatedMedia.description = media.description
-        .replace(/\s*\(\s*Source:\s*.*?\s*\)/, '')
-        .replace(/(?:<br\s*\/?>\s*){3,}/gi, '<br><br>');
+        ?.replace(/\s*\(\s*Source:\s*.*?\s*\)/, '')
+        ?.replace(/(?:<br\s*\/?>\s*){3,}/gi, '<br><br>');
     }
 
     const scoreDistribution = media.stats?.scoreDistribution ?? [];

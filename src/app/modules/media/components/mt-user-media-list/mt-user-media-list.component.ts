@@ -175,6 +175,7 @@ export class MtUserMediaListComponent
   }
 
   private onError(error: Error) {
+    console.error(error);
     this.error = error;
     this.ready = true;
 

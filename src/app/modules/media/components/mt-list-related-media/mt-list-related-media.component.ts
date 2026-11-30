@@ -348,6 +348,7 @@ export class MtListRelatedMediaComponent
   }
 
   private onError(error: Error) {
+    console.error(error);
     this.error = error;
     this.searching = false;
 

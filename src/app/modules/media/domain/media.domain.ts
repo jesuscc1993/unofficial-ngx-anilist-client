@@ -59,7 +59,7 @@ export const getFormattedMediaYearRange = ({ startDate, endDate }: Media) => {
 };
 
 export const getSanitizedMediaDescription = (media: Media) => {
-  return media.description.replace(/h\d+>/g, 'strong>');
+  return media.description?.replace(/h\d+>/g, 'strong>');
 };
 
 export const getScoreColor = (score: number) => {
