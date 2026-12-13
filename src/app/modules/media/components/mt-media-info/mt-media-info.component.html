@@ -3,11 +3,16 @@
     <div [class.row]="showAsColumns">
       <!-- left column -->
       <div class="column left">
-        <img
-          [src]="media.coverImage?.large"
-          alt="Cover image for {{ getMediaTitle(media) }}"
-          class="cover"
-        />
+        <a
+          target="_blank"
+          [href]="getSizedCoverImage(media.coverImage, 'large')"
+        >
+          <img
+            [src]="getSizedCoverImage(media.coverImage, 'medium')"
+            alt="Cover image for {{ getMediaTitle(media) }}"
+            class="cover"
+          />
+        </a>
         @if (media.description?.trim()) {
           <div>
             <div class="margin-bottom-2xs">

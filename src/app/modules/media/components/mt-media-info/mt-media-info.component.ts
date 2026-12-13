@@ -24,6 +24,7 @@ import {
   getMediaTitle,
   getMediaTypeProgressLiteral,
   getSanitizedMediaDescription,
+  getSizedCoverImage,
   getSourceLiteral,
   hasScore,
   isAnime,
@@ -55,6 +56,7 @@ export class MtMediaInfoComponent
   readonly getMediaTypeProgressLiteral = getMediaTypeProgressLiteral;
   readonly getSourceLiteral = getSourceLiteral;
   readonly hasScore = hasScore;
+  readonly getSizedCoverImage = getSizedCoverImage;
 
   mediaCommands!: MediaCommands;
 

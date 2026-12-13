@@ -361,10 +361,16 @@ export const matchesStatusNotInFilter = (
   return !entryStatusNotIn?.length || !entryStatusNotIn.includes(entry.status);
 };
 
+// required because api only contemplates medium and large and will return
+// medium as large (don't ask me why)
 export const getSizedCoverImage = (
   coverImage: CoverImage | undefined = undefined,
-  size = CoverImageSize.Medium
+  size: string = CoverImageSize.Medium
 ) => {
+  if (!Object.values(CoverImageSize).includes(size as CoverImageSize)) {
+    throw new Error(`Invalid cover image size: ${size}`);
+  }
+
   return coverImage?.medium
     ? coverImage.medium.replace(/\/(small|medium|large)\//, `/${size}/`)
     : undefined;

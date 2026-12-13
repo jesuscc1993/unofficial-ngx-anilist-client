@@ -27,7 +27,6 @@ import {
   getMediaTitle,
   getMediaTypeProgressLiteral,
   getScoreColor,
-  getSizedCoverImage,
   isAnime,
 } from '../../domain/media.domain';
 import { MtMediaDetailModalComponent } from '../modals/mt-media-detail-modal/mt-media-detail-modal.component';
@@ -56,7 +55,6 @@ export class MtUserMediaListTableComponent implements AfterViewInit, OnChanges {
   readonly getMediaTitle = getMediaTitle;
   readonly getMediaTypeProgressLiteral = getMediaTypeProgressLiteral;
   readonly getScoreColor = getScoreColor;
-  readonly getSizedCoverImage = getSizedCoverImage;
   readonly isAnime = isAnime;
 
   pageSizeOptions = pageSizeOptions;

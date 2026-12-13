@@ -18,6 +18,7 @@ export enum CoverImageSize {
 export type CoverImage = {
   [CoverImageSize.Large]: string;
   [CoverImageSize.Medium]: string;
+  [CoverImageSize.Small]: string;
 };
 
 export type Tag = {

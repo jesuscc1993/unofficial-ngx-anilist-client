@@ -27,7 +27,6 @@ import {
   getMediaSortFromSort,
   getMediaTitle,
   getMediaTypeProgressLiteral,
-  getSizedCoverImage,
 } from '../../domain/media.domain';
 import { MtMediaDetailModalComponent } from '../modals/mt-media-detail-modal/mt-media-detail-modal.component';
 
@@ -52,7 +51,6 @@ export class MtSearchResultsTableComponent implements AfterViewInit, OnChanges {
   readonly getMediaLength = getMediaLength;
   readonly getMediaTitle = getMediaTitle;
   readonly getMediaTypeProgressLiteral = getMediaTypeProgressLiteral;
-  readonly getSizedCoverImage = getSizedCoverImage;
 
   tableRows = [
     MediaColumn.Actions,
