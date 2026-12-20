@@ -24,6 +24,11 @@ import { getColCount } from '../../domain/media.domain';
 export class MtListEntryGridComponent implements OnChanges, AfterViewInit {
   private changeDetectorRef = inject(ChangeDetectorRef);
 
+  readonly rowCount = 5;
+
+  colCount = 5;
+  pagination!: PageEvent;
+
   @Input() listEntries!: ListEntry[];
   @Input() showListEntryStatus = false;
   @Input() showMediaStatus = false;
@@ -31,11 +36,6 @@ export class MtListEntryGridComponent implements OnChanges, AfterViewInit {
 
   @ViewChild('content', { read: ElementRef }) content!: ElementRef;
   @ViewChild(MatPaginator) paginator!: MatPaginator;
-
-  readonly rowCount = 5;
-
-  colCount = 5;
-  pagination!: PageEvent;
 
   constructor() {
     this.pagination = {

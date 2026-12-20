@@ -23,6 +23,7 @@ export type PromptData = {
 })
 export class MtPromptComponent {
   private dialogRef = inject<MatDialogRef<MtPromptComponent>>(MatDialogRef);
+
   protected promptData = inject<PromptData>(MAT_DIALOG_DATA);
 
   readonly data: PromptData;

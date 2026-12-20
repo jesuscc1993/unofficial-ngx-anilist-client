@@ -53,20 +53,20 @@ export class MtMediaCoverComponent
   private dialog = inject(MatDialog);
   private mangaCommands = inject(MangaCommands);
 
-  @Input() listEntry?: ListEntry;
-  @Input() media!: Media;
-  @Input() showActions = true;
-  @Input() showListEntryStatus = false;
-  @Input() showProgress = true;
-  @Input() showMediaStatus?: boolean;
+  readonly getMediaTitle = getMediaTitle;
+  readonly isMediaFinished = isMediaFinished;
+  readonly sanitizeClassname = sanitizeClassname;
 
   coverImageUrl?: string;
   mediaCommands!: MediaCommands;
   timeToFinish?: GroupedDayDiff;
 
-  readonly getMediaTitle = getMediaTitle;
-  readonly isMediaFinished = isMediaFinished;
-  readonly sanitizeClassname = sanitizeClassname;
+  @Input() listEntry?: ListEntry;
+  @Input() media!: Media;
+  @Input() showActions = true;
+  @Input() showListEntryStatus = false;
+  @Input() showMediaStatus?: boolean;
+  @Input() showProgress = true;
 
   constructor() {
     super();

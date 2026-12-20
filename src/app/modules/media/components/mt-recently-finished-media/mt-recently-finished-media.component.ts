@@ -64,33 +64,30 @@ export class MtRecentlyFinishedMediaComponent
   private animeCommands = inject(AnimeCommands);
   private changeDetectorRef = inject(ChangeDetectorRef);
   private dialog = inject(MatDialog);
+  private listEntries?: ListEntry[];
   private mangaCommands = inject(MangaCommands);
+  private monthsAhead = 1;
 
-  @Input() mediaType!: MediaType;
-
-  readonly isAnime = isAnime;
   readonly getSortLiteral = getSortLiteral;
+  readonly isAnime = isAnime;
   readonly mediaSorts = basicMediaSorts;
-
-  mediaCommands!: MediaCommands;
-
-  error?: Error;
-  filteredEntries?: ListEntry[];
-  maxEndDate?: Date;
-  mediaCountries?: MediaCountry[];
-  mediaFormats?: MediaFormat[];
-  searching = true;
 
   countryIn?: MediaCountry[];
   countryNotIn?: MediaCountry[];
+  error?: Error;
+  filteredEntries?: ListEntry[];
   formatIn?: MediaFormat[];
   formatNotIn?: MediaFormat[];
+  maxEndDate?: Date;
+  mediaCommands!: MediaCommands;
+  mediaCountries?: MediaCountry[];
+  mediaFormats?: MediaFormat[];
   scoreGreaterThan?: number;
   scoreSmallerThan?: number;
+  searching = true;
   sortBy?: MediaSort;
 
-  private listEntries?: ListEntry[];
-  private monthsAhead = 1;
+  @Input() mediaType!: MediaType;
 
   constructor() {
     super();

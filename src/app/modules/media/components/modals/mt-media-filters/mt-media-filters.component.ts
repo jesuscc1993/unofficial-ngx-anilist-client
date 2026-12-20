@@ -70,11 +70,6 @@ export class MtMediaFiltersComponent {
   private formBuilder = inject(UntypedFormBuilder);
   private translate = inject(TranslateService);
 
-  protected getFilterSelectLabel = (key: string, filterKey: string) =>
-    `${this.translate.instant(key)} ${this.translate.instant(filterKey)}...`;
-
-  readonly onSubmit = output<MediaFilterSelection>();
-
   readonly availableFilters = this.data.availableFilters;
   readonly availableOptions = this.data.availableOptions;
   readonly mediaType = this.data.mediaType;
@@ -95,18 +90,17 @@ export class MtMediaFiltersComponent {
 
   readonly entryStatuses =
     this.availableOptions.entryStatuses ?? listEntryStatuses;
-
   readonly mediaCountries =
     this.availableOptions.mediaCountries ?? mediaCountries;
-
-  readonly mediaScores = mediaScores;
-
-  readonly mediamediaStatuses =
-    this.availableOptions.mediaStatuses ?? mediaStatuses;
-
   readonly mediaFormats =
     this.availableOptions.formatOptions ??
     (isAnime(this.mediaType) ? animeFormats : mangaFormats);
+  readonly mediaScores = mediaScores;
+  readonly mediaStatuses = this.availableOptions.mediaStatuses ?? mediaStatuses;
+  readonly onSubmit = output<MediaFilterSelection>();
+
+  protected getFilterSelectLabel = (key: string, filterKey: string) =>
+    `${this.translate.instant(key)} ${this.translate.instant(filterKey)}...`;
 
   getScoreGreaterThanLiteral = (score: unknown) => {
     return typeof score === 'number' && score

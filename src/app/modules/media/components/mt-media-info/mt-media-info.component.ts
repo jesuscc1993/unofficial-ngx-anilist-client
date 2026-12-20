@@ -44,30 +44,28 @@ export class MtMediaInfoComponent
   private animeCommands = inject(AnimeCommands);
   private changeDetectorRef = inject(ChangeDetectorRef);
   private mangaCommands = inject(MangaCommands);
-
-  @Input() fullDetail? = true;
-  @Input() media!: Media;
-  @Input() showAsColumns?: boolean;
+  private readonly recommendationsPerPage = 20;
 
   readonly getFormattedAnimeDuration = getFormattedAnimeDuration;
   readonly getFormattedFuzzyDate = getFormattedFuzzyDate;
   readonly getMediaLength = getMediaLength;
   readonly getMediaTitle = getMediaTitle;
   readonly getMediaTypeProgressLiteral = getMediaTypeProgressLiteral;
+  readonly getSizedCoverImage = getSizedCoverImage;
   readonly getSourceLiteral = getSourceLiteral;
   readonly hasScore = hasScore;
-  readonly getSizedCoverImage = getSizedCoverImage;
-
-  mediaCommands!: MediaCommands;
 
   anime?: Anime;
   error?: Error;
   manga?: Manga;
+  mediaCommands!: MediaCommands;
   recommendations?: Media[];
   recommendationsPagination?: PageInfo;
   searchingRecommendations?: boolean;
 
-  private readonly recommendationsPerPage = 20;
+  @Input() fullDetail? = true;
+  @Input() media!: Media;
+  @Input() showAsColumns?: boolean;
 
   ngOnInit(): void {
     this.setMediaCommands();

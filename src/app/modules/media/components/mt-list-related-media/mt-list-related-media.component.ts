@@ -65,39 +65,37 @@ export class MtListRelatedMediaComponent
   private mangaCommands = inject(MangaCommands);
   private mangaStore = inject(MangaStore);
 
+  readonly getSortLiteral = getSortLiteral;
+  readonly isAnime = isAnime;
+  readonly defaultAnimeFormats?: MediaFormat[] = undefined;
+  readonly defaultMangaFormats?: MediaFormat[] = [MediaFormat.MANGA];
+  readonly mediaSorts = basicMediaSorts;
+  readonly rowCount = 5;
+
+  colCount: number;
+  error?: Error;
+  formatIn?: MediaFormat[];
+  formatNotIn?: MediaFormat[];
+  mediaCommands!: MediaCommands;
+  mediaFormats?: MediaFormat[];
+  mediaList?: Media[];
+  mediaListEntriesLength?: number;
+  mediaStatusIn?: MediaStatus[];
+  mediaStatusNotIn?: MediaStatus[];
+  mediaStore!: MediaStore;
+  pagination?: PageInfo;
+  relatedMediaIds?: number[];
+  scoreGreaterThan?: number;
+  scoreSmallerThan?: number;
+  searching?: boolean;
+  sortBy?: MediaSort;
+  started?: boolean;
+
   @Input() mediaType!: MediaType;
   @Input() preload!: boolean;
 
   @ViewChild('content', { read: ElementRef, static: true })
   content!: ElementRef;
-
-  readonly isAnime = isAnime;
-  readonly defaultAnimeFormats?: MediaFormat[] = undefined;
-  readonly defaultMangaFormats?: MediaFormat[] = [MediaFormat.MANGA];
-  readonly getSortLiteral = getSortLiteral;
-  readonly mediaSorts = basicMediaSorts;
-  readonly rowCount = 5;
-
-  mediaCommands!: MediaCommands;
-  mediaStore!: MediaStore;
-
-  colCount: number;
-  error?: Error;
-  mediaFormats?: MediaFormat[];
-  mediaList?: Media[];
-  mediaListEntriesLength?: number;
-  pagination?: PageInfo;
-  relatedMediaIds?: number[];
-  searching?: boolean;
-  started?: boolean;
-
-  formatIn?: MediaFormat[];
-  formatNotIn?: MediaFormat[];
-  mediaStatusIn?: MediaStatus[];
-  mediaStatusNotIn?: MediaStatus[];
-  scoreGreaterThan?: number;
-  scoreSmallerThan?: number;
-  sortBy?: MediaSort;
 
   constructor() {
     super();

@@ -14,14 +14,14 @@ import { PageInfo } from '../../../shared/types/anilist/pageInfo.types';
   standalone: false,
 })
 export class MtPaginationComponent implements OnInit {
+  pageSizeOptions!: number[];
+
   @Input() class?: string;
   @Input() hidePageSize?: boolean;
   @Input() lazy?: boolean;
   @Input() pagination?: PageInfo;
 
   @Output() changePage: EventEmitter<PageEvent>;
-
-  pageSizeOptions!: number[];
 
   constructor() {
     this.changePage = new EventEmitter<PageEvent>();

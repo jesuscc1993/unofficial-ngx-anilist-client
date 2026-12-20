@@ -23,15 +23,15 @@ import { getScoreColor } from '../../domain/media.domain';
 export class MtMediaScoreComponent implements OnChanges {
   private translate = inject(TranslateService);
 
+  score?: number;
+  scoreColor = '';
+  scoreHtml = '';
+
   @Input() isPill = false;
   @Input() listEntry?: ListEntry;
   @Input() media!: Media;
   @Input() shouldFloat = false;
   @Input() showCols = false;
-
-  score?: number;
-  scoreHtml = '';
-  scoreColor = '';
 
   ngOnChanges(changes: SimpleChanges) {
     if (changes['listEntry'] || changes['media'] || changes['showCols']) {

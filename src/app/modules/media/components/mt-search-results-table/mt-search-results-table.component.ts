@@ -39,19 +39,12 @@ import { MtMediaDetailModalComponent } from '../modals/mt-media-detail-modal/mt-
 export class MtSearchResultsTableComponent implements AfterViewInit, OnChanges {
   private dialog = inject(MatDialog);
 
-  @Input() favouriteIDs?: number[];
-  @Input() mediaType!: MediaType;
-  @Input() tableData!: Media[];
-
-  @Output() onSortChange: EventEmitter<MediaSort>;
-
-  @ViewChild(MatSort, { static: true }) sort!: MatSort;
-
   readonly getFormattedMediaYearRange = getFormattedMediaYearRange;
   readonly getMediaLength = getMediaLength;
   readonly getMediaTitle = getMediaTitle;
   readonly getMediaTypeProgressLiteral = getMediaTypeProgressLiteral;
 
+  dataSource?: MatTableDataSource<Media>;
   tableRows = [
     MediaColumn.Actions,
     MediaColumn.CoverImage,
@@ -62,7 +55,14 @@ export class MtSearchResultsTableComponent implements AfterViewInit, OnChanges {
     MediaColumn.Episodes,
     MediaColumn.Genres,
   ];
-  dataSource?: MatTableDataSource<Media>;
+
+  @Input() favouriteIDs?: number[];
+  @Input() mediaType!: MediaType;
+  @Input() tableData!: Media[];
+
+  @Output() onSortChange: EventEmitter<MediaSort>;
+
+  @ViewChild(MatSort, { static: true }) sort!: MatSort;
 
   constructor() {
     this.onSortChange = new EventEmitter<MediaSort>();

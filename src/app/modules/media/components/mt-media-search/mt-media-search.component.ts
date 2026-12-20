@@ -77,44 +77,40 @@ export class MtMediaSearchComponent
   private formBuilder = inject(UntypedFormBuilder);
   private mangaCommands = inject(MangaCommands);
   private mediaStore = inject(AnimeStore);
+  private resultsId = 'results';
   private router = inject(Router);
   private translate = inject(TranslateService);
 
   protected getSourceLiteral = getSourceLiteral;
-  protected getFilterSelectLabel = (key: string, filterKey: string) =>
-    `${this.translate.instant(key)} ${this.translate.instant(filterKey)}...`;
+
+  error?: Error;
+  favouriteIDs?: number[];
+  mediaCommands!: MediaCommands;
+  mediaCountries = getArrayWithOptional(mediaCountries);
+  mediaFormats?: MediaFormat[];
+  mediaGenres?: string[];
+  mediaList?: Media[];
+  mediaSources = mediaSources;
+  mediaStatuses = mediaStatuses;
+  mediaTags?: string[];
+  minMediaStartYear = minMediaStartYear;
+  onListOptions = getArrayWithOptional(booleanOptions);
+  pageSizeOptions = pageSizeOptions;
+  pagination?: PageInfo;
+  searchForm!: UntypedFormGroup;
+  searching?: boolean;
+  sort?: MediaSort;
+  user?: User;
 
   @Input() mediaType!: MediaType;
 
   @ViewChild(MatExpansionPanel, { static: true })
   expansionPanel!: MatExpansionPanel;
-
   @ViewChild(MtSearchResultsTableComponent, { read: ElementRef })
   resultsTable!: ElementRef;
 
-  mediaCommands!: MediaCommands;
-  searchForm!: UntypedFormGroup;
-
-  favouriteIDs?: number[];
-  mediaFormats?: MediaFormat[];
-  mediaList?: Media[];
-  pagination?: PageInfo;
-  sort?: MediaSort;
-  user?: User;
-
-  mediaGenres?: string[];
-  mediaTags?: string[];
-  mediaCountries = getArrayWithOptional(mediaCountries);
-  mediaStatuses = mediaStatuses;
-  mediaSources = mediaSources;
-  minMediaStartYear = minMediaStartYear;
-  pageSizeOptions = pageSizeOptions;
-  onListOptions = getArrayWithOptional(booleanOptions);
-
-  searching?: boolean;
-  error?: Error;
-
-  private resultsId = 'results';
+  protected getFilterSelectLabel = (key: string, filterKey: string) =>
+    `${this.translate.instant(key)} ${this.translate.instant(filterKey)}...`;
 
   ngOnInit() {
     if (isAnime(this.mediaType)) {

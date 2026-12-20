@@ -51,19 +51,19 @@ export class MtListEntryFormModalComponent extends WithObservableOnDestroy {
     inject<MatDialogRef<MtListEntryFormModalComponent>>(MatDialogRef);
   private formBuilder = inject(UntypedFormBuilder);
   private mangaCommands = inject(MangaCommands);
+
   protected data = inject<ListEntryFormModalParameters>(MAT_DIALOG_DATA);
 
   readonly getMediaLength = getMediaLength;
   readonly getMediaTitle = getMediaTitle;
   readonly getMediaTypeProgressLiteral = getMediaTypeProgressLiteral;
   readonly isAnime = isAnime;
-  readonly listEntryStatuses = listEntryStatuses;
-
-  readonly origin: ModalOrigin;
-  readonly media: Media;
   readonly listEntry: ListEntry;
   readonly listEntryForm: UntypedFormGroup;
+  readonly listEntryStatuses = listEntryStatuses;
+  readonly media: Media;
   readonly mediaCommands: MediaCommands;
+  readonly origin: ModalOrigin;
 
   constructor() {
     super();

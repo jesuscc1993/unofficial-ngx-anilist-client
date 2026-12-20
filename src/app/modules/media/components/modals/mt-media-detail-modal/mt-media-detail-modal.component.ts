@@ -43,6 +43,7 @@ export class MtMediaDetailModalComponent
     inject<MatDialogRef<MtMediaDetailModalComponent>>(MatDialogRef);
   private mangaCommands = inject(MangaCommands);
   private router = inject(Router);
+
   protected data = inject<MediaDetailModalParameters>(MAT_DIALOG_DATA);
 
   readonly getMediaTitle = getMediaTitle;

@@ -16,10 +16,10 @@ import { User } from './modules/shared/types/anilist/user.types';
   standalone: false,
 })
 export class AppComponent implements OnInit {
-  private authCommands = inject(AuthCommands);
   private animeCommands = inject(AnimeCommands);
-  private mangaCommands = inject(MangaCommands);
+  private authCommands = inject(AuthCommands);
   private authStore = inject(AuthStore);
+  private mangaCommands = inject(MangaCommands);
 
   error?: Error;
 

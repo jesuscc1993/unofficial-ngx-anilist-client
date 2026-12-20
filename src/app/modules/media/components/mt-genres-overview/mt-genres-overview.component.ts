@@ -9,10 +9,10 @@ import { GenreStats } from '../../../shared/types/media.types';
   standalone: false,
 })
 export class MtGenresOverviewComponent implements OnInit {
-  @Input() genreStatsList!: GenreStats[];
-
   maxColumnCount = 5;
   minColumnWidth = 160;
+
+  @Input() genreStatsList!: GenreStats[];
 
   ngOnInit() {
     this.calculateStatistics();

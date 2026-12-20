@@ -37,7 +37,6 @@ export class MtHeaderComponent extends WithObservableOnDestroy {
   animeSearchUrl = animeSearchUrl;
   animeUserListUrl = animeUserListUrl;
   apiLoginUrl = apiLoginUrl;
-
   currentUrl: string;
   loginAvailable?: boolean;
   routes: (Route | undefined)[];

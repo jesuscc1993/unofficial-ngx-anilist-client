@@ -39,14 +39,12 @@ export class MtUserMediaListComponent
   extends WithObservableOnDestroy
   implements OnInit
 {
-  readonly getSourceLiteral = getSourceLiteral;
-
   private animeCommands = inject(AnimeCommands);
   private authStore = inject(AuthStore);
   private changeDetectorRef = inject(ChangeDetectorRef);
   private mangaCommands = inject(MangaCommands);
 
-  @Input() mediaType!: MediaType;
+  readonly getSourceLiteral = getSourceLiteral;
 
   error?: Error;
   favouriteIDs?: number[];
@@ -56,6 +54,8 @@ export class MtUserMediaListComponent
   ready?: boolean;
   statuses?: Status[];
   user?: User;
+
+  @Input() mediaType!: MediaType;
 
   ngOnInit(): void {
     if (isAnime(this.mediaType)) {

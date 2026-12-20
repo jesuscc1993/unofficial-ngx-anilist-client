@@ -27,19 +27,19 @@ export class MtSelectComponent implements OnInit, OnChanges {
   private changeDetectorRef = inject(ChangeDetectorRef);
   private controlContainer = inject(ControlContainer);
 
+  control!: FormControl;
+  filterControl = new FormControl('');
+  filteredOptions: MtSelectOption[] = [];
+  options: MtSelectOption[] = [];
+
   @Input() controlName!: string;
   @Input() label!: string;
-  @Input() optionPrefixLabel = '';
-  @Input() getOptionLiteral?: (option: unknown) => string;
   @Input() multiple = false;
+  @Input() optionPrefixLabel = '';
   @Input() panelClass?: string;
   @Input() subscriptSizing: SubscriptSizing = 'fixed';
   @Input() values?: unknown[];
-
-  control!: FormControl;
-  filterControl = new FormControl('');
-  options: MtSelectOption[] = [];
-  filteredOptions: MtSelectOption[] = [];
+  @Input() getOptionLiteral?: (option: unknown) => string;
 
   @ViewChild('filterInput') filterInputRef!: ElementRef<HTMLInputElement>;
 

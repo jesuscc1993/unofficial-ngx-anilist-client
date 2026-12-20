@@ -20,23 +20,23 @@ import {
   standalone: false,
 })
 export class MtMediaLengthComponent implements OnChanges {
+  readonly getMediaLength = getMediaLength;
+  readonly getMediaTypeProgressLiteral = getMediaTypeProgressLiteral;
+
+  anime?: Anime;
+  length?: number;
+  lengthText = '';
+  manga?: Manga;
+  pillColor?: string;
+  progress?: number;
+  smallText = false;
+  unfinishedMedia?: boolean;
+
   @Input() isPill = false;
   @Input() listEntry?: ListEntry;
   @Input() media!: Media;
   @Input() shouldFloat = false;
   @Input() showProgress = true;
-
-  readonly getMediaLength = getMediaLength;
-  readonly getMediaTypeProgressLiteral = getMediaTypeProgressLiteral;
-
-  anime?: Anime;
-  manga?: Manga;
-  length?: number;
-  progress?: number;
-  pillColor?: string;
-  unfinishedMedia?: boolean;
-  lengthText = '';
-  smallText = false;
 
   ngOnChanges(changes: SimpleChanges) {
     this.anime = isAnime(this.media) ? (this.media as Anime) : undefined;

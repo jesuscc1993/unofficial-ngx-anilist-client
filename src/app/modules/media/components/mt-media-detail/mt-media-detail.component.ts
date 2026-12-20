@@ -32,17 +32,15 @@ export class MtMediaDetailComponent
   private mangaCommands = inject(MangaCommands);
   private titleService = inject(TitleService);
 
-  @Input() mediaId!: number;
-  @Input() mediaType!: MediaType;
-
   readonly getMediaTitle = getMediaTitle;
 
-  mediaCommands!: MediaCommands;
-
-  media?: Media;
-
-  searching?: boolean;
   errorGotten?: boolean;
+  media?: Media;
+  mediaCommands!: MediaCommands;
+  searching?: boolean;
+
+  @Input() mediaId!: number;
+  @Input() mediaType!: MediaType;
 
   ngOnInit(): void {
     if (isAnime(this.mediaType)) {

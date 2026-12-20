@@ -72,34 +72,31 @@ export class MtRecentlyUpdatedListEntriesComponent
   private animeCommands = inject(AnimeCommands);
   private changeDetectorRef = inject(ChangeDetectorRef);
   private dialog = inject(MatDialog);
+  private listEntries?: ListEntry[];
   private mangaCommands = inject(MangaCommands);
 
-  @Input() mediaType!: MediaType;
-
   readonly isAnime = isAnime;
-
-  mediaCommands!: MediaCommands;
-
-  error?: Error;
-  filteredEntries?: ListEntry[];
-  listEntryStatuses?: ListEntryStatus[];
-  mediaCountries?: MediaCountry[];
-  mediaFormats?: MediaFormat[];
-  mediaStatuses?: MediaStatus[];
-  searching = true;
 
   countryIn?: MediaCountry[];
   countryNotIn?: MediaCountry[];
   entryStatusIn?: ListEntryStatus[];
   entryStatusNotIn?: ListEntryStatus[];
+  error?: Error;
+  filteredEntries?: ListEntry[];
   formatIn?: MediaFormat[];
   formatNotIn?: MediaFormat[];
+  listEntryStatuses?: ListEntryStatus[];
+  mediaCommands!: MediaCommands;
+  mediaCountries?: MediaCountry[];
+  mediaFormats?: MediaFormat[];
   mediaStatusIn?: MediaStatus[];
   mediaStatusNotIn?: MediaStatus[];
+  mediaStatuses?: MediaStatus[];
   scoreGreaterThan?: number;
   scoreSmallerThan?: number;
+  searching = true;
 
-  private listEntries?: ListEntry[];
+  @Input() mediaType!: MediaType;
 
   constructor() {
     super();

@@ -58,6 +58,9 @@ export class MtMediaActionsComponent
   private mangaCommands = inject(MangaCommands);
   private router = inject(Router);
 
+  mediaCommands!: MediaCommands;
+  user?: User;
+
   @Input() additionalInfoEnabled = true;
   @Input() editEnabled = true;
   @Input() fullDetailEnabled = true;
@@ -67,10 +70,6 @@ export class MtMediaActionsComponent
   @Input() origin?: ModalOrigin;
 
   @Output() onListEntryChanges: EventEmitter<ListEntry | undefined>;
-
-  mediaCommands!: MediaCommands;
-
-  user?: User;
 
   constructor() {
     super();

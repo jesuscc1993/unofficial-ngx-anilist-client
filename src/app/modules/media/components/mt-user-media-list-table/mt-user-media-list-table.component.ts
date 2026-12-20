@@ -41,15 +41,6 @@ export class MtUserMediaListTableComponent implements AfterViewInit, OnChanges {
   private dialog = inject(MatDialog);
   private elementRef = inject(ElementRef);
 
-  @Input() favouriteIDs?: number[];
-  @Input() filter?: string;
-  @Input() mediaType!: MediaType;
-  @Input() tableData?: ListEntry[];
-  @Input() tableStatus!: ListEntryStatus;
-
-  @ViewChild(MatSort, { static: true }) sort!: MatSort;
-  @ViewChild(MatPaginator, { static: true }) paginator!: MatPaginator;
-
   readonly getFormattedMediaYearRange = getFormattedMediaYearRange;
   readonly getMediaLength = getMediaLength;
   readonly getMediaTitle = getMediaTitle;
@@ -57,10 +48,18 @@ export class MtUserMediaListTableComponent implements AfterViewInit, OnChanges {
   readonly getScoreColor = getScoreColor;
   readonly isAnime = isAnime;
 
-  pageSizeOptions = pageSizeOptions;
-
-  tableRows?: string[];
   dataSource?: MatTableDataSource<ListEntry>;
+  pageSizeOptions = pageSizeOptions;
+  tableRows?: string[];
+
+  @Input() favouriteIDs?: number[];
+  @Input() filter?: string;
+  @Input() mediaType!: MediaType;
+  @Input() tableData?: ListEntry[];
+  @Input() tableStatus!: ListEntryStatus;
+
+  @ViewChild(MatPaginator, { static: true }) paginator!: MatPaginator;
+  @ViewChild(MatSort, { static: true }) sort!: MatSort;
 
   ngAfterViewInit() {
     this.tableRows = [
