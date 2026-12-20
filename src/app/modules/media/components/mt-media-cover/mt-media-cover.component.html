@@ -4,7 +4,7 @@
       class="cover"
       [matTooltip]="getMediaTitle(media)"
       [style.background-image]="
-        'url(' + getSizedCoverImage(media.coverImage) + ')'
+        coverImageUrl ? 'url(' + coverImageUrl + ')' : null
       "
     >
       @if (showActions) {

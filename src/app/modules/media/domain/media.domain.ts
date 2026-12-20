@@ -35,6 +35,9 @@ import {
 import { MediaColumn } from '../../shared/types/media.types';
 import { SortDirection } from '../../shared/types/mui.types';
 
+const COVER_HEIGHT = 136;
+const COVER_WIDTH = 96;
+
 export const fuzzyDateToDate = (fuzzyDate?: FuzzyDate) => {
   const { year, month, day } = fuzzyDate || {};
   return year && month ? new Date(year, month - 1, day || 0) : undefined;
@@ -374,6 +377,50 @@ export const getSizedCoverImage = (
   return coverImage?.medium
     ? coverImage.medium.replace(/\/(small|medium|large)\//, `/${size}/`)
     : undefined;
+};
+
+export const getBestSizedCoverImage = (
+  coverImage?: CoverImage
+): Promise<string | undefined> => {
+  const sizes = [
+    CoverImageSize.Small,
+    CoverImageSize.Medium,
+    CoverImageSize.Large,
+  ];
+
+  return new Promise((resolve) => {
+    const loadSize = (index: number) => {
+      const url = getSizedCoverImage(coverImage, sizes[index]);
+
+      if (!url) {
+        resolve(undefined);
+        return;
+      }
+
+      const image = new Image();
+      image.onload = () => {
+        const isTooSmall =
+          image.naturalHeight < COVER_HEIGHT ||
+          image.naturalWidth < COVER_WIDTH;
+
+        if (isTooSmall && index < sizes.length - 1) {
+          loadSize(index + 1);
+        } else {
+          resolve(url);
+        }
+      };
+      image.onerror = () => {
+        if (index < sizes.length - 1) {
+          loadSize(index + 1);
+        } else {
+          resolve(undefined);
+        }
+      };
+      image.src = url;
+    };
+
+    loadSize(0);
+  });
 };
 
 export const getMediaTypePrefixedStorageKey = (

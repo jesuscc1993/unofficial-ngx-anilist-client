@@ -1,6 +1,12 @@
 import { takeUntil, tap } from 'rxjs/operators';
 
-import { Component, inject, Input, OnInit } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  inject,
+  Input,
+  OnInit,
+} from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 
 import {
@@ -22,8 +28,8 @@ import { ModalOrigin } from '../../../shared/types/modal.types';
 import { MediaCommands } from '../../commands/media.commands.interface';
 import {
   fuzzyDateToDate,
+  getBestSizedCoverImage,
   getMediaTitle,
-  getSizedCoverImage,
   isAnime,
   isMediaFinished,
 } from '../../domain/media.domain';
@@ -41,6 +47,7 @@ export class MtMediaCoverComponent
   implements OnInit
 {
   private animeCommands = inject(AnimeCommands);
+  private changeDetectorRef = inject(ChangeDetectorRef);
   private dialog = inject(MatDialog);
   private mangaCommands = inject(MangaCommands);
 
@@ -51,8 +58,11 @@ export class MtMediaCoverComponent
   @Input() showProgress = true;
   @Input() showMediaStatus?: boolean;
 
+  private coverImageRequestId = 0;
+
+  coverImageUrl?: string;
+
   readonly getMediaTitle = getMediaTitle;
-  readonly getSizedCoverImage = getSizedCoverImage;
   readonly isMediaFinished = isMediaFinished;
   readonly sanitizeClassname = sanitizeClassname;
 
@@ -91,6 +101,8 @@ export class MtMediaCoverComponent
         );
       }
     }
+
+    this.loadCoverImage(this.media.coverImage);
   }
 
   openDetailModal(event: Event) {
@@ -138,5 +150,12 @@ export class MtMediaCoverComponent
         )
         .subscribe();
     }
+  }
+
+  private loadCoverImage(coverImage?: Media['coverImage']) {
+    getBestSizedCoverImage(coverImage).then((url) => {
+      this.coverImageUrl = url;
+      this.changeDetectorRef.detectChanges();
+    });
   }
 }
