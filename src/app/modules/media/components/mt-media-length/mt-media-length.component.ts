@@ -5,8 +5,8 @@ import { ListEntry } from '../../../shared/types/anilist/listEntry.types';
 import { Anime, Manga, Media } from '../../../shared/types/anilist/media.types';
 import {
   getMediaLength,
+  getMediaProgressTooltipLiteral,
   getMediaStatusColor,
-  getMediaTypeProgressLiteral,
   isAnime,
 } from '../../domain/media.domain';
 
@@ -21,7 +21,7 @@ import {
 })
 export class MtMediaLengthComponent implements OnChanges {
   readonly getMediaLength = getMediaLength;
-  readonly getMediaTypeProgressLiteral = getMediaTypeProgressLiteral;
+  readonly getMediaProgressTooltipLiteral = getMediaProgressTooltipLiteral;
 
   anime?: Anime;
   length?: number;

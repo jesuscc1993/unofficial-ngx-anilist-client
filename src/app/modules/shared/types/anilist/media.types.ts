@@ -22,7 +22,7 @@ export interface MediaData {
   coverImage: CoverImage;
   description?: string;
   endDate?: FuzzyDate;
-  format: MediaFormat;
+  format?: MediaFormat;
   genres: string[];
   id: number;
   isFavourite?: boolean;

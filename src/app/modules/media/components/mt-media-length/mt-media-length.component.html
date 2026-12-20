@@ -3,7 +3,7 @@
     <span [class.bold]="progress === length">
       <span
         [class.small-text]="smallText"
-        [matTooltip]="getMediaTypeProgressLiteral(media.type) | translate"
+        [matTooltip]="getMediaProgressTooltipLiteral(media) | translate"
         matTooltipPosition="above"
       >
         {{ lengthText }}

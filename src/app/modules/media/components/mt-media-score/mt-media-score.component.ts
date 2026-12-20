@@ -25,7 +25,7 @@ export class MtMediaScoreComponent implements OnChanges {
 
   score?: number;
   scoreColor = '';
-  scoreHtml = '';
+  scoreHtml? = '';
 
   @Input() isPill = false;
   @Input() listEntry?: ListEntry;
@@ -35,6 +35,11 @@ export class MtMediaScoreComponent implements OnChanges {
 
   ngOnChanges(changes: SimpleChanges) {
     if (changes['listEntry'] || changes['media'] || changes['showCols']) {
+      if (this.media.status === MediaStatus.NOT_YET_RELEASED) {
+        this.scoreHtml = undefined;
+        return;
+      }
+
       this.score =
         this.listEntry?.scoreRaw ||
         this.media?.averageScore ||

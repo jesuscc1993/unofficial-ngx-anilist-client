@@ -38,6 +38,14 @@ import { SortDirection } from '../../shared/types/mui.types';
 const COVER_HEIGHT = 136;
 const COVER_WIDTH = 96;
 
+export const mediaToAnime = (media: Media) => {
+  return isAnime(media.type) ? (media as Anime) : undefined;
+};
+
+export const mediaToManga = (media: Media) => {
+  return isManga(media.type) ? (media as Manga) : undefined;
+};
+
 export const fuzzyDateToDate = (fuzzyDate?: FuzzyDate) => {
   const { year, month, day } = fuzzyDate || {};
   return year && month ? new Date(year, month - 1, day || 0) : undefined;
@@ -227,6 +235,16 @@ export const getMediaTypeProgressLiteral = (mediaType: MediaType) => {
   return isAnime(mediaType) ? 'media.episodes' : 'media.chapters';
 };
 
+export const getMediaProgressTooltipLiteral = (media: Media) => {
+  const anime = mediaToAnime(media);
+  const manga = mediaToManga(media);
+
+  const count = anime?.episodes ?? manga?.chapters;
+  if (count === 1 && media.format) return `media.formatValues.${media.format}`;
+
+  return anime ? 'media.episodes' : 'media.chapters';
+};
+
 export const getMediaLength = (media: Media) => {
   return isAnime(media) ? (media as Anime).episodes : (media as Manga).chapters;
 };
@@ -240,7 +258,10 @@ export const getMediaStatusColor = (status: MediaStatus) => {
 };
 
 export const hasScore = (media: Media) => {
-  return media.averageScore || media.meanScore || media.modeScore;
+  return (
+    media.status !== MediaStatus.NOT_YET_RELEASED &&
+    (media.averageScore || media.meanScore || media.modeScore)
+  );
 };
 
 export const isAnime = (payload: Media | MediaType) => {
@@ -302,7 +323,11 @@ export const matchesFormatNotInFilter = (
   entry: ListEntry,
   formatNotIn?: MediaFormat[]
 ) => {
-  return !formatNotIn?.length || !formatNotIn.includes(entry.media.format);
+  return (
+    !entry.media.format ||
+    !formatNotIn?.length ||
+    !formatNotIn.includes(entry.media.format)
+  );
 };
 
 export const matchesMediaStatusInFilter = (
