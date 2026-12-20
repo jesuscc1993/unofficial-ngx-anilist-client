@@ -5,15 +5,10 @@ import { Injectable } from '@angular/core';
 
 import { SearchFilters } from '../../media/api/media.types';
 import { getListEntriesByStatus } from '../../media/domain/media.domain';
-import {
-  ListEntry,
-  ListEntryStatus,
-} from '../../shared/types/anilist/listEntry.types';
-import {
-  Media,
-  MediaSort,
-  MediaStatus,
-} from '../../shared/types/anilist/media.types';
+import { finishedListEntryStatuses } from '../../shared/constants/listEntry.constants';
+import { finishedMediaStatuses } from '../../shared/constants/media.constants';
+import { ListEntry } from '../../shared/types/anilist/listEntry.types';
+import { Media, MediaSort } from '../../shared/types/anilist/media.types';
 import { PageQuery } from '../../shared/types/anilist/pageInfo.types';
 import { User } from '../../shared/types/anilist/user.types';
 import { MediaPage } from '../../shared/types/media.types';
@@ -198,25 +193,19 @@ export abstract class MediaService {
     return this.mediaStore.onListEntriesChanges().pipe(
       map((mediaListEntries) =>
         mediaListEntries?.filter((listEntry) => {
-          if (
-            !(
-              listEntry.status === ListEntryStatus.PLANNING ||
-              listEntry.status === ListEntryStatus.CURRENT
-            )
-          ) {
+          if (finishedListEntryStatuses.includes(listEntry.status)) {
             return false;
           }
 
-          if (
-            listEntry.media.status === MediaStatus.FINISHED ||
-            listEntry.media.status === MediaStatus.CANCELLED
-          ) {
+          if (finishedMediaStatuses.includes(listEntry.media.status)) {
             return true;
           }
 
           if (maxEndDate) {
             const endDate = fuzzyDateToDate(listEntry.media.endDate);
-            return endDate && endDate <= maxEndDate;
+            if (endDate) {
+              return !!endDate && endDate <= maxEndDate;
+            }
           }
 
           return false;

@@ -15,16 +15,19 @@ export const basicMediaSorts = [
   MediaSort.TITLE_ROMAJI,
 ];
 
-export const mediaStatuses = [
-  MediaStatus.CANCELLED,
-  MediaStatus.FINISHED,
+export const pendingMediaStatuses = [
   MediaStatus.NOT_YET_RELEASED,
   MediaStatus.RELEASING,
 ];
 
-export const pendingMediaStatuses = [
-  MediaStatus.NOT_YET_RELEASED,
-  MediaStatus.RELEASING,
+export const finishedMediaStatuses = [
+  MediaStatus.CANCELLED,
+  MediaStatus.FINISHED,
+];
+
+export const mediaStatuses = [
+  ...pendingMediaStatuses,
+  ...finishedMediaStatuses,
 ];
 
 export const mediaSources = [
