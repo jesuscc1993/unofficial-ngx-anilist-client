@@ -389,6 +389,8 @@ export const getBestSizedCoverImage = (
   ];
 
   return new Promise((resolve) => {
+    let largestUrlLoaded: string | undefined;
+
     const loadSize = (index: number) => {
       const url = getSizedCoverImage(coverImage, sizes[index]);
 
@@ -399,6 +401,8 @@ export const getBestSizedCoverImage = (
 
       const image = new Image();
       image.onload = () => {
+        largestUrlLoaded = url;
+
         const isTooSmall =
           image.naturalHeight < COVER_HEIGHT ||
           image.naturalWidth < COVER_WIDTH;
@@ -406,14 +410,14 @@ export const getBestSizedCoverImage = (
         if (isTooSmall && index < sizes.length - 1) {
           loadSize(index + 1);
         } else {
-          resolve(url);
+          resolve(largestUrlLoaded);
         }
       };
       image.onerror = () => {
         if (index < sizes.length - 1) {
           loadSize(index + 1);
         } else {
-          resolve(undefined);
+          resolve(largestUrlLoaded);
         }
       };
       image.src = url;

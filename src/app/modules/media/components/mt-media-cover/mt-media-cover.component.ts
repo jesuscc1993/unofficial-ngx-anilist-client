@@ -21,6 +21,7 @@ import {
   subtractDates,
 } from '../../../shared/domain/dates.domain';
 import { sanitizeClassname } from '../../../shared/domain/shared.domain';
+import { CoverImageSize } from '../../../shared/types/anilist/dataTypes.types';
 import { ListEntry } from '../../../shared/types/anilist/listEntry.types';
 import { Media } from '../../../shared/types/anilist/media.types';
 import { GroupedDayDiff } from '../../../shared/types/date.types';
@@ -30,6 +31,7 @@ import {
   fuzzyDateToDate,
   getBestSizedCoverImage,
   getMediaTitle,
+  getSizedCoverImage,
   isAnime,
   isMediaFinished,
 } from '../../domain/media.domain';
@@ -58,17 +60,13 @@ export class MtMediaCoverComponent
   @Input() showProgress = true;
   @Input() showMediaStatus?: boolean;
 
-  private coverImageRequestId = 0;
-
   coverImageUrl?: string;
+  mediaCommands!: MediaCommands;
+  timeToFinish?: GroupedDayDiff;
 
   readonly getMediaTitle = getMediaTitle;
   readonly isMediaFinished = isMediaFinished;
   readonly sanitizeClassname = sanitizeClassname;
-
-  mediaCommands!: MediaCommands;
-
-  timeToFinish?: GroupedDayDiff;
 
   constructor() {
     super();
@@ -153,6 +151,8 @@ export class MtMediaCoverComponent
   }
 
   private loadCoverImage(coverImage?: Media['coverImage']) {
+    this.coverImageUrl = getSizedCoverImage(coverImage, CoverImageSize.Small);
+
     getBestSizedCoverImage(coverImage).then((url) => {
       this.coverImageUrl = url;
       this.changeDetectorRef.detectChanges();
