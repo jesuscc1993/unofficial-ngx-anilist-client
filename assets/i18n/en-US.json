@@ -143,6 +143,19 @@
     "openFullDetail": "Open full detail",
     "openInAniList": "Open in AniList",
     "recommendations": "Recommendations",
+    "relations": "Relations",
+    "relationValues": {
+      "ADAPTATION": "Adaptation",
+      "ALTERNATIVE": "Alternative",
+      "CONTAINS": "Contains",
+      "OTHER": "Other",
+      "PARENT": "Parent",
+      "PREQUEL": "Prequel",
+      "SEQUEL": "Sequel",
+      "SIDE_STORY": "Side Story",
+      "SOURCE": "Source",
+      "SPIN_OFF": "Spin-off"
+    },
     "score": "Score",
     "scoreTooltip": "(/100)",
     "scoreValues": {
