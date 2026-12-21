@@ -11,6 +11,7 @@ import {
   mediaCountries,
   mediaStatuses,
   pendingMediaStatuses,
+  relatedMediaRelationTypes,
 } from '../../shared/constants/media.constants';
 import {
   CoverImage,
@@ -28,6 +29,7 @@ import {
   Media,
   MediaCountry,
   MediaFormat,
+  MediaRelation,
   MediaSort,
   MediaStatus,
   MediaType,
@@ -169,6 +171,23 @@ export const getMediaTitle = (media: Media) => {
     (media.countryOfOrigin !== MediaCountry.JP && media.title.english) ||
     media.title.romaji
   );
+};
+
+export const filterMediaRelations = (relations: MediaRelation[]) => {
+  return relations.filter((relation) =>
+    relatedMediaRelationTypes.includes(relation.relationType)
+  );
+};
+
+export const sortMediaRelations = (relations: MediaRelation[]) => {
+  return relations.slice().sort((a, b) => {
+    const aStartDate = fuzzyDateToDate(a.node.startDate)?.valueOf();
+    const bStartDate = fuzzyDateToDate(b.node.startDate)?.valueOf();
+    return (
+      (aStartDate ?? Number.MAX_SAFE_INTEGER) -
+      (bStartDate ?? Number.MAX_SAFE_INTEGER)
+    );
+  });
 };
 
 export const getLocalizedMediaType = (

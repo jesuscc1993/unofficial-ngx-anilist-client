@@ -31,6 +31,17 @@ sup {
   }
 }
 
+.relations {
+  .media-cover-grid {
+    grid-template-rows: repeat(auto-fill, calc($media-cover-height + 2rem));
+    min-height: 0;
+
+    .relation {
+      margin: 0.25rem 0;
+    }
+  }
+}
+
 .recommendations {
   $grid-gap: 16px;
   $grid-height: $media-cover-height * 2 + $grid-gap;

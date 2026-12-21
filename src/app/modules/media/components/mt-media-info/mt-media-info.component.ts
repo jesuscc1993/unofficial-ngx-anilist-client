@@ -15,10 +15,16 @@ import { AnimeCommands } from '../../../anime/commands/anime.commands';
 import { getFormattedAnimeDuration } from '../../../anime/domain/anime.domain';
 import { MangaCommands } from '../../../manga/commands/manga.commands';
 import { WithObservableOnDestroy } from '../../../shared/components/with-observable-on-destroy/with-observable-on-destroy.component';
-import { Anime, Manga, Media } from '../../../shared/types/anilist/media.types';
+import {
+  Anime,
+  Manga,
+  Media,
+  MediaRelation,
+} from '../../../shared/types/anilist/media.types';
 import { PageInfo } from '../../../shared/types/anilist/pageInfo.types';
 import { MediaCommands } from '../../commands/media.commands';
 import {
+  filterMediaRelations,
   getFormattedFuzzyDate,
   getMediaLength,
   getMediaTitle,
@@ -29,6 +35,7 @@ import {
   hasScore,
   isAnime,
   isManga,
+  sortMediaRelations,
 } from '../../domain/media.domain';
 
 @Component({
@@ -56,8 +63,10 @@ export class MtMediaInfoComponent
   readonly hasScore = hasScore;
 
   anime?: Anime;
+  animeRelations: MediaRelation[] = [];
   error?: Error;
   manga?: Manga;
+  mangaRelations: MediaRelation[] = [];
   mediaCommands!: MediaCommands;
   recommendations?: Media[];
   recommendationsPagination?: PageInfo;
@@ -75,6 +84,15 @@ export class MtMediaInfoComponent
     if (media) {
       this.anime = isAnime(this.media) ? (this.media as Anime) : undefined;
       this.manga = isManga(this.media) ? (this.media as Manga) : undefined;
+      const relations = sortMediaRelations(
+        filterMediaRelations(this.media.relations?.edges ?? [])
+      );
+      this.mangaRelations = relations.filter((relation) =>
+        isManga(relation.node)
+      );
+      this.animeRelations = relations.filter((relation) =>
+        isAnime(relation.node)
+      );
 
       if (!media.firstChange) {
         this.setMediaCommands();

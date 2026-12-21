@@ -41,7 +41,9 @@
         @if (getMediaLength(media)) {
           <div class="property-value-pair flex-box">
             <div class="property">
-              {{ getMediaTypeProgressLiteral(media.type) | translate }}
+              <ng-container>{{
+                getMediaTypeProgressLiteral(media.type) | translate
+              }}</ng-container>
             </div>
             <div class="value">
               <mt-media-length [media]="media"></mt-media-length>
@@ -119,7 +121,7 @@
               class="property"
               [matTooltip]="'media.scoreTooltip' | translate"
             >
-              {{ 'media.score' | translate }}
+              <ng-container>{{ 'media.score' | translate }}</ng-container>
             </div>
             <div class="value">
               <mt-media-score
@@ -175,6 +177,65 @@
         }
       </div>
     </div>
+
+    <!-- relations -->
+    @if (fullDetail && (mangaRelations.length || animeRelations.length)) {
+      <div class="relations">
+        @if (mangaRelations.length) {
+          <div class="property-value-pair flex-box">
+            <div class="property">
+              <ng-container
+                >{{ 'media.sourceValues.MANGA' | translate }}
+                {{ 'media.relations' | translate }}</ng-container
+              >
+            </div>
+          </div>
+          <div class="media-cover-grid">
+            @for (relation of mangaRelations; track relation) {
+              <div>
+                <mt-media-cover
+                  [media]="relation.node"
+                  [showMediaStatus]="false"
+                  [showListEntryStatus]="true"
+                ></mt-media-cover>
+                <p class="relation text-center">
+                  {{
+                    'media.relationValues.' + relation.relationType | translate
+                  }}
+                </p>
+              </div>
+            }
+          </div>
+        }
+
+        @if (animeRelations.length) {
+          <div class="property-value-pair flex-box">
+            <div class="property">
+              <ng-container
+                >{{ 'media.sourceValues.ANIME' | translate }}
+                {{ 'media.relations' | translate }}</ng-container
+              >
+            </div>
+          </div>
+          <div class="media-cover-grid relations">
+            @for (relation of animeRelations; track relation) {
+              <div>
+                <mt-media-cover
+                  [media]="relation.node"
+                  [showMediaStatus]="false"
+                  [showListEntryStatus]="true"
+                ></mt-media-cover>
+                <p class="relation text-center">
+                  {{
+                    'media.relationValues.' + relation.relationType | translate
+                  }}
+                </p>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
 
     <!-- recommendations -->
     @if (fullDetail) {

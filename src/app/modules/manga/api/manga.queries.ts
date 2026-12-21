@@ -2,15 +2,14 @@ import {
   filterMappings,
   filterTypes,
   listEntryFields,
-  mediaFields,
+  mediaFieldsWithRelations,
   pageInfoFields,
 } from '../../media/api/media.queries';
 
 /* fields */
 
-const mangaFields = `${mediaFields}
+const mangaFields = `${mediaFieldsWithRelations}
   chapters
-  volumes
   staff(perPage: 3) {
     edges {
       role
@@ -21,6 +20,7 @@ const mangaFields = `${mediaFields}
       }
     }
   }
+  volumes
 `;
 
 const mangaListEntryFields = `${listEntryFields}

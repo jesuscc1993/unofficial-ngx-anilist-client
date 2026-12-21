@@ -29,6 +29,7 @@ export interface MediaData {
   meanScore?: number;
   mediaListEntry?: ListEntry;
   modeScore?: number;
+  relations?: { edges: MediaRelation[] };
   source?: string;
   startDate?: FuzzyDate;
   stats: MediaStats;
@@ -61,6 +62,11 @@ export interface Manga extends MediaData {
 }
 
 export type Media = Anime | Manga;
+
+export type MediaRelation = {
+  node: Media;
+  relationType: MediaRelationType;
+};
 
 export enum MediaType {
   ANIME = 'ANIME',

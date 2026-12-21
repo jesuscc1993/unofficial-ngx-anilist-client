@@ -2,13 +2,13 @@ import {
   filterMappings,
   filterTypes,
   listEntryFields,
-  mediaFields,
+  mediaFieldsWithRelations,
   pageInfoFields,
 } from '../../media/api/media.queries';
 
 /* fields */
 
-const animeFields = `${mediaFields}
+const animeFields = `${mediaFieldsWithRelations}
   duration
   episodes
   studios(isMain: true) {

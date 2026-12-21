@@ -156,6 +156,39 @@ export const mediaFields = `${basicMediaFields}
   type
 `;
 
+export const combinedMediaFields = `${mediaFields}
+  chapters
+  duration
+  episodes
+  staff(perPage: 3) {
+    edges {
+      role
+      node {
+        name {
+          full
+        }
+      }
+    }
+  }
+  studios(isMain: true) {
+    nodes {
+      name
+    }
+  }
+  volumes
+`;
+
+export const mediaFieldsWithRelations = `${mediaFields}
+  relations {
+    edges {
+      relationType (version: 3)
+      node {
+        ${combinedMediaFields}
+      }
+    }
+  }
+`;
+
 /* queries */
 
 export const genresQuery = `

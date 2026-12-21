@@ -62,8 +62,6 @@ export const staffRoles = [
 export const relatedMediaRelationTypes = [
   MediaRelationType.ADAPTATION,
   MediaRelationType.ALTERNATIVE,
-  // MediaRelationType.CHARACTER,
-  // MediaRelationType.COMPILATION,
   MediaRelationType.CONTAINS,
   MediaRelationType.OTHER,
   MediaRelationType.PARENT,
@@ -72,7 +70,6 @@ export const relatedMediaRelationTypes = [
   MediaRelationType.SIDE_STORY,
   MediaRelationType.SOURCE,
   MediaRelationType.SPIN_OFF,
-  // MediaRelationType.SUMMARY,
 ];
 
 export const listEntryStatuses: string[] = [

@@ -213,6 +213,16 @@ export class MediaApi extends AniListApi {
   protected _processMedia(media: Media): Media {
     const populatedMedia: Media = { ...media };
 
+    if (populatedMedia.relations) {
+      populatedMedia.relations = {
+        ...populatedMedia.relations,
+        edges: populatedMedia.relations.edges.map((edge) => ({
+          ...edge,
+          node: this._processMedia(edge.node),
+        })),
+      };
+    }
+
     if ('staff' in media && 'staff' in populatedMedia) {
       populatedMedia.staff.edges = media.staff.edges.filter(
         ({ role }) => role && staffRoles.includes(role)
