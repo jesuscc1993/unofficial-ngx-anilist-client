@@ -174,8 +174,10 @@ export const getMediaTitle = (media: Media) => {
 };
 
 export const filterMediaRelations = (relations: MediaRelation[]) => {
-  return relations.filter((relation) =>
-    relatedMediaRelationTypes.includes(relation.relationType)
+  return relations.filter(
+    (relation) =>
+      relatedMediaRelationTypes.includes(relation.relationType) &&
+      getMediaFormats(relation.node.type).includes(relation.node.format!)
   );
 };
 

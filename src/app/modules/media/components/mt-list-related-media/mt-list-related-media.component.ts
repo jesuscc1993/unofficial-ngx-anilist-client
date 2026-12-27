@@ -67,8 +67,6 @@ export class MtListRelatedMediaComponent
 
   readonly getSortLiteral = getSortLiteral;
   readonly isAnime = isAnime;
-  readonly defaultAnimeFormats?: MediaFormat[] = undefined;
-  readonly defaultMangaFormats?: MediaFormat[] = [MediaFormat.MANGA];
   readonly mediaSorts = basicMediaSorts;
   readonly rowCount = 5;
 
@@ -270,11 +268,7 @@ export class MtListRelatedMediaComponent
           {
             averageScoreGreaterThan: this.scoreGreaterThan,
             averageScoreSmallerThan: this.scoreSmallerThan,
-            formatIn: this.formatIn?.length
-              ? this.formatIn
-              : isAnime(this.mediaType)
-                ? this.defaultAnimeFormats
-                : this.defaultMangaFormats,
+            formatIn: this.formatIn?.length ? this.formatIn : undefined,
             formatNotIn: this.formatNotIn,
             onList: false,
             sort: this.sortBy,
