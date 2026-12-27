@@ -1,0 +1,7 @@
+<div class="search-results-grid">
+  @for (media of mediaList; track media.id) {
+    <article class="search-result">
+      <mt-media-cover [media]="media" [showProgress]="false"></mt-media-cover>
+    </article>
+  }
+</div>

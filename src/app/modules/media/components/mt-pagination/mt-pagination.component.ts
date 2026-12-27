@@ -1,10 +1,6 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { PageEvent } from '@angular/material/paginator';
 
-import {
-  lazyPageSizeOptions,
-  pageSizeOptions,
-} from '../../../../app.constants';
 import { PageInfo } from '../../../shared/types/anilist/pageInfo.types';
 
 @Component({
@@ -13,22 +9,16 @@ import { PageInfo } from '../../../shared/types/anilist/pageInfo.types';
   styleUrls: ['./mt-pagination.component.scss'],
   standalone: false,
 })
-export class MtPaginationComponent implements OnInit {
-  pageSizeOptions!: number[];
-
+export class MtPaginationComponent {
   @Input() class?: string;
   @Input() hidePageSize?: boolean;
-  @Input() lazy?: boolean;
+  @Input() pageSizeOptions: number[] = [];
   @Input() pagination?: PageInfo;
 
   @Output() changePage: EventEmitter<PageEvent>;
 
   constructor() {
     this.changePage = new EventEmitter<PageEvent>();
-  }
-
-  ngOnInit(): void {
-    this.pageSizeOptions = this.lazy ? lazyPageSizeOptions : pageSizeOptions;
   }
 
   getClass() {

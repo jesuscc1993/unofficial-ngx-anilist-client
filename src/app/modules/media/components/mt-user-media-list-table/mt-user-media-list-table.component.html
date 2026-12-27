@@ -126,7 +126,7 @@
 
   <mat-paginator
     #paginator
-    [pageSize]="10"
+    [pageSize]="pageSizeOptions[0]"
     [pageSizeOptions]="pageSizeOptions"
     [showFirstLastButtons]="true"
     (page)="onPageChange()"

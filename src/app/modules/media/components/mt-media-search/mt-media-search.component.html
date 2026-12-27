@@ -333,14 +333,39 @@
   @if (mediaList?.length) {
     <div id="results" class="results-wrapper">
       <mat-card class="no-padding">
-        <mt-search-results-table
-          [favouriteIDs]="favouriteIDs"
-          [mediaType]="mediaType"
-          [tableData]="mediaList"
-          (onSortChange)="sortBy($event)"
-        ></mt-search-results-table>
+        <mat-tab-group
+          [selectedIndex]="viewMode === 'list' ? 1 : 0"
+          (selectedIndexChange)="changeViewMode($event)"
+        >
+          <mat-tab>
+            <ng-template mat-tab-label>
+              <mt-icon
+                name="table-cells-large"
+                iconClass="margin-right-3xs"
+              ></mt-icon>
+              {{ 'media.search.view.grid' | translate }}
+            </ng-template>
+            <mt-search-results-grid
+              [favouriteIDs]="favouriteIDs"
+              [mediaList]="mediaList"
+            ></mt-search-results-grid>
+          </mat-tab>
+
+          <mat-tab>
+            <ng-template mat-tab-label>
+              <mt-icon name="table-list" iconClass="margin-right-3xs"></mt-icon>
+              {{ 'media.search.view.list' | translate }}
+            </ng-template>
+            <mt-search-results-table
+              [favouriteIDs]="favouriteIDs"
+              [mediaType]="mediaType"
+              [tableData]="mediaList"
+              (onSortChange)="sortBy($event)"
+            ></mt-search-results-table>
+          </mat-tab>
+        </mat-tab-group>
         <mt-pagination
-          [lazy]="true"
+          [pageSizeOptions]="wideGridPageSizeOptions"
           [pagination]="pagination"
           (changePage)="changePage($event)"
         >

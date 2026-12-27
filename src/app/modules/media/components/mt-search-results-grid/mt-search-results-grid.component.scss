@@ -1,0 +1,14 @@
+@use 'variables' as *;
+
+.search-results-grid {
+  display: grid;
+  gap: $spacing-md;
+  grid-template-columns: repeat(auto-fill, minmax($media-cover-width, 1fr));
+  justify-items: center;
+  padding: $spacing-md;
+}
+
+.search-result {
+  min-width: 0;
+  width: $media-cover-width;
+}

@@ -13,7 +13,10 @@ import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 
-import { largeModalOptions, pageSizeOptions } from '../../../../app.constants';
+import {
+  largeModalOptions,
+  tablePageSizeOptions,
+} from '../../../../app.constants';
 import { ScrollUtil } from '../../../../utils/generic.util';
 import {
   ListEntry,
@@ -49,7 +52,7 @@ export class MtUserMediaListTableComponent implements AfterViewInit, OnChanges {
   readonly isAnime = isAnime;
 
   dataSource?: MatTableDataSource<ListEntry>;
-  pageSizeOptions = pageSizeOptions;
+  pageSizeOptions = tablePageSizeOptions;
   tableRows?: string[];
 
   @Input() favouriteIDs?: number[];

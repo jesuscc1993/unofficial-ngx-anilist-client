@@ -38,7 +38,10 @@ import {
   mediaStatuses,
 } from '../../../shared/constants/media.constants';
 import { booleanOptions } from '../../../shared/constants/shared.constants';
-import { getTypedQueryParams } from '../../../shared/domain/navigation.domain';
+import {
+  getTypedQueryParams,
+  parseTypedParam,
+} from '../../../shared/domain/navigation.domain';
 import { getArrayWithOptional } from '../../../shared/domain/shared.domain';
 import { AuthStore } from '../../../shared/store/auth.store';
 import {
@@ -83,6 +86,8 @@ export class MtMediaSearchComponent
 
   protected getSourceLiteral = getSourceLiteral;
 
+  readonly wideGridPageSizeOptions = pageSizeOptions;
+
   error?: Error;
   favouriteIDs?: number[];
   mediaCommands!: MediaCommands;
@@ -101,6 +106,7 @@ export class MtMediaSearchComponent
   searching?: boolean;
   sort?: MediaSort;
   user?: User;
+  viewMode: SearchResultsViewMode = 'grid';
 
   @Input() mediaType!: MediaType;
 
@@ -141,14 +147,19 @@ export class MtMediaSearchComponent
         }
       });
 
-      this.sort = queryParams.sort ? JSON.parse(queryParams.sort) : this.sort;
+      const savedViewMode = parseTypedParam<
+        SearchResultsViewMode | 'table'
+      >(queryParams.viewMode, 'grid');
+      this.viewMode = savedViewMode === 'grid' ? 'grid' : 'list';
+      this.sort = parseTypedParam<MediaSort>(queryParams.sort);
 
-      const currentPage = queryParams.currentPage
-        ? parseInt(queryParams.currentPage, 10)
-        : 1;
-      const perPage = queryParams.perPage
-        ? parseInt(queryParams.perPage, 10)
-        : pageSizeOptions[0];
+      const currentPage = parseTypedParam<number>(queryParams.currentPage, 1);
+
+      const perPage = parseTypedParam<number>(
+        queryParams.perPage,
+        pageSizeOptions.at(-1)!
+      );
+
       this.search(
         this.pagination?.currentPage || currentPage,
         this.pagination?.perPage || perPage
@@ -161,10 +172,13 @@ export class MtMediaSearchComponent
     this.preventDefault(event);
     this.searchForm.reset();
     this.updateQueryParams();
-    this.search(1, this.pagination?.perPage || pageSizeOptions[0]);
+    this.search();
   }
 
-  search(pageIndex = 1, perPage = this.pagination?.perPage || 0) {
+  search(
+    pageIndex = 1,
+    perPage = this.pagination?.perPage || pageSizeOptions.at(-1)!
+  ) {
     this.searching = true;
     this.error = undefined;
 
@@ -221,6 +235,14 @@ export class MtMediaSearchComponent
   sortBy(mediaSort: MediaSort) {
     this.sort = mediaSort;
     this.search(undefined, this.pagination?.perPage);
+  }
+
+  changeViewMode(selectedIndex: number) {
+    const viewMode = selectedIndex === 0 ? 'grid' : 'list';
+    if (viewMode !== this.viewMode) {
+      this.viewMode = viewMode;
+      this.updateQueryParams();
+    }
   }
 
   private preventDefault(event?: Event) {
@@ -287,6 +309,7 @@ export class MtMediaSearchComponent
     if (this.isSet(this.sort)) {
       queryParams.sort = JSON.stringify(this.sort);
     }
+    queryParams.viewMode = JSON.stringify(this.viewMode);
 
     const filters = this.searchForm.value;
 
@@ -391,3 +414,5 @@ export class MtMediaSearchComponent
     return of();
   }
 }
+
+type SearchResultsViewMode = 'list' | 'grid';

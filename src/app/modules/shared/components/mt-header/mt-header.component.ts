@@ -77,7 +77,7 @@ export class MtHeaderComponent extends WithObservableOnDestroy {
       },
       {
         enabled: !!this.user,
-        icon: 'th-list',
+        icon: 'table-list',
         literal: 'media.list',
         path: animeUserListUrl,
       },
@@ -96,7 +96,7 @@ export class MtHeaderComponent extends WithObservableOnDestroy {
       },
       {
         enabled: !!this.user,
-        icon: 'th-list',
+        icon: 'table-list',
         literal: 'media.list',
         path: mangaUserListUrl,
       },

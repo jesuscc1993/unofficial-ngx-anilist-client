@@ -12,8 +12,8 @@ export const numberPattern = /^\d+(\.\d+)?$/;
 export const scorePattern = /^0*(100|[1-9]?[0-9])$/;
 
 export const minMediaStartYear = 1900;
-export const lazyPageSizeOptions = [5, 10, 25, 50];
-export const pageSizeOptions = [...lazyPageSizeOptions, 100];
+export const pageSizeOptions = [10, 20, 30, 40, 50];
+export const tablePageSizeOptions = [5, 10, 15, 20, 25];
 
 export const mediumModalOptions: MatDialogConfig = {
   minWidth: '480px',

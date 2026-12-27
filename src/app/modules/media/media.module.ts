@@ -18,6 +18,7 @@ import { MtMediaSearchComponent } from './components/mt-media-search/mt-media-se
 import { MtPaginationComponent } from './components/mt-pagination/mt-pagination.component';
 import { MtRecentlyFinishedMediaComponent } from './components/mt-recently-finished-media/mt-recently-finished-media.component';
 import { MtRecentlyUpdatedListEntriesComponent } from './components/mt-recently-updated-list-entries/mt-recently-updated-list-entries.component';
+import { MtSearchResultsGridComponent } from './components/mt-search-results-grid/mt-search-results-grid.component';
 import { MtSearchResultsTableComponent } from './components/mt-search-results-table/mt-search-results-table.component';
 import { MtUserMediaListTableComponent } from './components/mt-user-media-list-table/mt-user-media-list-table.component';
 import { MtUserMediaListComponent } from './components/mt-user-media-list/mt-user-media-list.component';
@@ -44,6 +45,7 @@ const declarations = [
   MtPromptComponent,
   MtRecentlyFinishedMediaComponent,
   MtRecentlyUpdatedListEntriesComponent,
+  MtSearchResultsGridComponent,
   MtSearchResultsTableComponent,
   MtUserMediaListComponent,
   MtUserMediaListTableComponent,
