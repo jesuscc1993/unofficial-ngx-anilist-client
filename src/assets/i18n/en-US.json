@@ -73,13 +73,13 @@
     "yes": "Yes"
   },
   "listEntry": {
-    "status": "List Entry Status",
     "deletion": {
       "success": "Deleted list entry for \"{{ mediaTitle }}\"."
     },
     "favoriteToggle": {
       "success": "Toggled list entry \"{{ mediaTitle }}\" as favorite."
     },
+    "status": "List Entry Status",
     "update": {
       "success": "Updated list entry for \"{{ mediaTitle }}\"."
     }
@@ -138,12 +138,11 @@
     "genres": "Genres",
     "list": "List",
     "meanScore": "Mean",
-    "modeScore": "Mode",
     "menu": "Menu",
+    "modeScore": "Mode",
     "openFullDetail": "Open full detail",
     "openInAniList": "Open in AniList",
     "recommendations": "Recommendations",
-    "relations": "Relations",
     "relationValues": {
       "ADAPTATION": "Adaptation",
       "ALTERNATIVE": "Alternative",
@@ -156,6 +155,7 @@
       "SOURCE": "Source",
       "SPIN_OFF": "Spin-off"
     },
+    "relations": "Relations",
     "score": "Score",
     "scoreTooltip": "(/100)",
     "scoreValues": {
@@ -253,6 +253,7 @@
     "volumes": "Volumes",
     "year": "Year"
   },
+  "parenthesesWrapped": "({{ value }})",
   "settings": {
     "title": "Settings"
   },

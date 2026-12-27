@@ -74,7 +74,10 @@ export class MtMediaDetailComponent
             this.media =
               response.media.length > 0 ? response.media[0] : undefined;
             if (this.media) {
-              this.titleService.setTitle(getMediaTitle(this.media));
+              this.titleService.setTranslatedTitle(getMediaTitle(this.media), {
+                key: 'parenthesesWrapped',
+                values: { value: `media.sourceValues.${this.media.type}` },
+              });
             }
             this.searching = false;
           },

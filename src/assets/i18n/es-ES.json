@@ -66,10 +66,10 @@
   },
   "generic": {
     "cancel": "Cancelar",
-    "filterBy": "Filtrar por",
     "delete": "Eliminar",
     "ellipsis": "...",
     "filter": "Filtrar",
+    "filterBy": "Filtrar por",
     "no": "No",
     "noResults": "Sin resultados.",
     "sort": "Orden",
@@ -79,13 +79,13 @@
     "yes": "Sí"
   },
   "listEntry": {
-    "status": "Estado en la Lista",
     "deletion": {
       "success": "Eliminada entrada para \"{{ mediaTitle }}\"."
     },
     "favoriteToggle": {
       "success": "Alternada entrada para \"{{ mediaTitle }} como favorita\"."
     },
+    "status": "Estado en la Lista",
     "update": {
       "success": "Actualizada entrada para \"{{ mediaTitle }}\"."
     }
@@ -149,12 +149,11 @@
     "genres": "Géneros",
     "list": "Lista",
     "meanScore": "Modo",
-    "modeScore": "Moda",
     "menu": "Menú",
+    "modeScore": "Moda",
     "openFullDetail": "Abrir detalle completo",
     "openInAniList": "Abrir en AniList",
     "recommendations": "Recomendaciones",
-    "relations": "Relaciones",
     "relationValues": {
       "ADAPTATION": "Adaptación",
       "ALTERNATIVE": "Alternativa",
@@ -167,6 +166,7 @@
       "SOURCE": "Fuente",
       "SPIN_OFF": "Derivada"
     },
+    "relations": "Relaciones",
     "score": "Nota",
     "scoreTooltip": "(/100)",
     "scoreValues": {
@@ -264,6 +264,7 @@
     "volumes": "Tomos",
     "year": "Año"
   },
+  "parenthesesWrapped": "({{ value }})",
   "settings": {
     "title": "Configuración"
   },
