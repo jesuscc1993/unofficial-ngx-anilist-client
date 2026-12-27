@@ -5,6 +5,21 @@ mat-form-field {
   width: 100%;
 }
 
+.search-controls {
+  align-items: center;
+  display: grid;
+  gap: $spacing-md;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) minmax(0, 1fr);
+
+  @media (max-width: ($screen-sm - 1px)) {
+    grid-template-columns: 1fr;
+
+    > :nth-child(1) {
+      display: none;
+    }
+  }
+}
+
 mat-expansion-panel {
   margin: 0 (-$spacing-2xs);
 

@@ -203,9 +203,15 @@
     },
     "searchImages": "Buscar imágenes",
     "sortValues": {
-      "END_DATE_DESC": "Fecha fin",
-      "SCORE_DESC": "Nota",
-      "TITLE_ROMAJI": "Título"
+      "CHAPTERS": "Capítulos",
+      "END_DATE": "Fecha fin",
+      "EPISODES": "Episodios",
+      "FORMAT": "Formato",
+      "SCORE": "Nota",
+      "START_DATE": "Fecha de inicio",
+      "TITLE_ROMAJI": "Título",
+      "ascending": "↑",
+      "descending": "↓"
     },
     "source": "Origen",
     "sourceValues": {

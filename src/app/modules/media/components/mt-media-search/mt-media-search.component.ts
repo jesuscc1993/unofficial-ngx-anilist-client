@@ -33,6 +33,7 @@ import { MangaCommands } from '../../../manga/commands/manga.commands';
 import { AuthCommands } from '../../../shared/commands/auth.commands';
 import { WithObservableOnDestroy } from '../../../shared/components/with-observable-on-destroy/with-observable-on-destroy.component';
 import {
+  commonMediaSorts,
   mediaCountries,
   mediaSources,
   mediaStatuses,
@@ -57,6 +58,7 @@ import { MediaCommands } from '../../commands/media.commands';
 import {
   getDateScalarFromYear,
   getMediaFormats,
+  getSortLiteral,
   getSourceLiteral,
   isAnime,
 } from '../../domain/media.domain';
@@ -84,13 +86,18 @@ export class MtMediaSearchComponent
   private router = inject(Router);
   private translate = inject(TranslateService);
 
-  protected getSourceLiteral = getSourceLiteral;
-
+  readonly getSortLiteral = getSortLiteral;
+  readonly getSortDirectionLiteral = (mediaSort: MediaSort) =>
+    mediaSort.endsWith('_DESC')
+      ? 'media.sortValues.descending'
+      : 'media.sortValues.ascending';
+  readonly getSourceLiteral = getSourceLiteral;
   readonly wideGridPageSizeOptions = pageSizeOptions;
 
   error?: Error;
   favouriteIDs?: number[];
   mediaCommands!: MediaCommands;
+  mediaSorts: MediaSort[] = [];
   mediaCountries = getArrayWithOptional(mediaCountries);
   mediaFormats?: MediaFormat[];
   mediaGenres?: string[];
@@ -126,6 +133,12 @@ export class MtMediaSearchComponent
     }
 
     this.mediaFormats = getMediaFormats(this.mediaType);
+    this.mediaSorts = [
+      ...commonMediaSorts,
+      ...(isAnime(this.mediaType)
+        ? [MediaSort.EPISODES, MediaSort.EPISODES_DESC]
+        : [MediaSort.CHAPTERS, MediaSort.CHAPTERS_DESC]),
+    ];
     this.user = this.authStore.getUser();
     this.setupForm();
 
@@ -147,9 +160,10 @@ export class MtMediaSearchComponent
         }
       });
 
-      const savedViewMode = parseTypedParam<
-        SearchResultsViewMode | 'table'
-      >(queryParams.viewMode, 'grid');
+      const savedViewMode = parseTypedParam<SearchResultsViewMode | 'table'>(
+        queryParams.viewMode,
+        'grid'
+      );
       this.viewMode = savedViewMode === 'grid' ? 'grid' : 'list';
       this.sort = parseTypedParam<MediaSort>(queryParams.sort);
 

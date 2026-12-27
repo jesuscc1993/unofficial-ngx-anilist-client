@@ -15,6 +15,17 @@ export const basicMediaSorts = [
   MediaSort.TITLE_ROMAJI,
 ];
 
+export const commonMediaSorts = [
+  MediaSort.TITLE_ROMAJI,
+  MediaSort.TITLE_ROMAJI_DESC,
+  MediaSort.FORMAT,
+  MediaSort.FORMAT_DESC,
+  MediaSort.START_DATE,
+  MediaSort.END_DATE_DESC,
+  MediaSort.SCORE,
+  MediaSort.SCORE_DESC,
+];
+
 export const pendingMediaStatuses = [
   MediaStatus.NOT_YET_RELEASED,
   MediaStatus.RELEASING,

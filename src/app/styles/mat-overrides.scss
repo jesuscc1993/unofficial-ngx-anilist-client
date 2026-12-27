@@ -34,10 +34,6 @@ mat-form-field {
       display: none;
     }
   }
-
-  &.narrow {
-    max-width: $screen-xs;
-  }
 }
 
 mat-expansion-panel {

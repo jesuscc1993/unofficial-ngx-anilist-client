@@ -100,7 +100,7 @@ export const getFormatLiteral = (mediaFormat: MediaFormat) => {
 };
 
 export const getSortLiteral = (mediaSort: MediaSort) => {
-  return `media.sortValues.${mediaSort}`;
+  return `media.sortValues.${mediaSort.replace(/_DESC$/, '')}`;
 };
 
 export const getSourceLiteral = (mediaSource: string) => {

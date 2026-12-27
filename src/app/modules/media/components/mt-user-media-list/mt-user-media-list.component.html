@@ -17,13 +17,22 @@
                   {{ 'media.list' | translate }}
                 </h2>
 
-                <mat-form-field class="display-block narrow margin-auto">
-                  <mat-label>
-                    {{ 'generic.filterBy' | translate }}
-                    {{ 'media.search.filters.title' | translate | lowercase }}
-                  </mat-label>
-                  <input matInput (keyup)="applyFilter($event.target.value)" />
-                </mat-form-field>
+                <div class="list-filter-controls">
+                  <div></div>
+
+                  <mat-form-field class="display-block margin-auto">
+                    <mat-label>
+                      {{ 'generic.filterBy' | translate }}
+                      {{ 'media.search.filters.title' | translate | lowercase }}
+                    </mat-label>
+                    <input
+                      matInput
+                      (keyup)="applyFilter($event.target.value)"
+                    />
+                  </mat-form-field>
+
+                  <div></div>
+                </div>
 
                 <p class="text-115 bold text-center no-margin-top">
                   {{ 'generic.filterBy' | translate }}

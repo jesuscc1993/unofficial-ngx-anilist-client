@@ -7,14 +7,28 @@
           {{ 'media.search.title' | translate }}
         </h2>
 
-        <div class="form-group">
-          <mat-form-field class="display-block narrow margin-auto">
+        <div class="search-controls">
+          <div></div>
+
+          <mat-form-field class="display-block margin-auto">
             <mat-label>
               {{ 'generic.filterBy' | translate }}
               {{ 'media.search.filters.title' | translate | lowercase }}
             </mat-label>
 
             <input id="searchInput" matInput formControlName="search" />
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>{{ 'generic.sort' | translate }}</mat-label>
+            <mat-select [value]="sort" (selectionChange)="sortBy($event.value)">
+              @for (mediaSort of mediaSorts; track mediaSort) {
+                <mat-option [value]="mediaSort">
+                  {{ getSortLiteral(mediaSort) | translate }}
+                  {{ ' ' }}{{ getSortDirectionLiteral(mediaSort) | translate }}
+                </mat-option>
+              }
+            </mat-select>
           </mat-form-field>
         </div>
 

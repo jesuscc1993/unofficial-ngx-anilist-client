@@ -14,15 +14,24 @@ import { ScrollUtil } from '../../../../utils/generic.util';
 import { AnimeCommands } from '../../../anime/commands/anime.commands';
 import { MangaCommands } from '../../../manga/commands/manga.commands';
 import { WithObservableOnDestroy } from '../../../shared/components/with-observable-on-destroy/with-observable-on-destroy.component';
+import { basicMediaSorts } from '../../../shared/constants/media.constants';
 import { AuthStore } from '../../../shared/store/auth.store';
 import {
   ListEntriesByStatus,
   ListEntryStatus,
 } from '../../../shared/types/anilist/listEntry.types';
-import { MediaType } from '../../../shared/types/anilist/media.types';
+import {
+  MediaSort,
+  MediaType,
+} from '../../../shared/types/anilist/media.types';
 import { User } from '../../../shared/types/anilist/user.types';
 import { MediaCommands } from '../../commands/media.commands';
-import { getSourceLiteral, isAnime } from '../../domain/media.domain';
+import {
+  getSortFunctionByMediaSort,
+  getSortLiteral,
+  getSourceLiteral,
+  isAnime,
+} from '../../domain/media.domain';
 
 type Status = {
   value: ListEntryStatus;
@@ -45,6 +54,12 @@ export class MtUserMediaListComponent
   private mangaCommands = inject(MangaCommands);
 
   readonly getSourceLiteral = getSourceLiteral;
+  readonly getSortLiteral = getSortLiteral;
+  readonly getSortDirectionLiteral = (mediaSort: MediaSort) =>
+    mediaSort.endsWith('_DESC')
+      ? 'media.sortValues.descending'
+      : 'media.sortValues.ascending';
+  readonly mediaSorts = basicMediaSorts;
 
   error?: Error;
   favouriteIDs?: number[];
@@ -52,6 +67,7 @@ export class MtUserMediaListComponent
   listEntriesByStatus?: ListEntriesByStatus;
   mediaCommands!: MediaCommands;
   ready?: boolean;
+  sortOrder?: MediaSort;
   statuses?: Status[];
   user?: User;
 
@@ -82,6 +98,10 @@ export class MtUserMediaListComponent
 
   applyFilter(filterValue: string) {
     this.filter = filterValue.trim().toLowerCase();
+  }
+
+  setSortOrder(sortOrder: MediaSort) {
+    this.sortOrder = sortOrder;
   }
 
   getListAsString(): string {

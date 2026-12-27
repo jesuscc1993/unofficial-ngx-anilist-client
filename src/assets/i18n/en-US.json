@@ -192,9 +192,15 @@
     },
     "searchImages": "Search images",
     "sortValues": {
-      "END_DATE_DESC": "End Date",
-      "SCORE_DESC": "Score",
-      "TITLE_ROMAJI": "Title"
+      "CHAPTERS": "Chapters",
+      "END_DATE": "End Date",
+      "EPISODES": "Episodes",
+      "FORMAT": "Format",
+      "SCORE": "Score",
+      "START_DATE": "Start Date",
+      "TITLE_ROMAJI": "Title",
+      "ascending": "↑",
+      "descending": "↓"
     },
     "source": "Source",
     "sourceValues": {
