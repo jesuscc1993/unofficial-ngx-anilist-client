@@ -195,7 +195,11 @@
       },
       "limitedFeatures": "La búsqueda estará disponible, pero la mayoría de las otras funcionalidades no.",
       "submit": "Buscar",
-      "title": "Búsqueda"
+      "title": "Búsqueda",
+      "view": {
+        "grid": "Cuadrícula",
+        "list": "Lista"
+      }
     },
     "searchImages": "Buscar imágenes",
     "sortValues": {

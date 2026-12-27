@@ -184,7 +184,11 @@
       },
       "limitedFeatures": "Search will be available but most other features will not.",
       "submit": "Search",
-      "title": "Search"
+      "title": "Search",
+      "view": {
+        "grid": "Grid",
+        "list": "List"
+      }
     },
     "searchImages": "Search images",
     "sortValues": {
