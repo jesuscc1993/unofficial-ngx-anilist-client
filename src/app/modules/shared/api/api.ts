@@ -108,9 +108,12 @@ export abstract class AniListApi {
   }
 
   protected mapResponseError() {
-    return catchError(({ message }) => {
-      console.error('Received API Error:', message);
-      return throwError(message);
+    return catchError((error) => {
+      if (!(error instanceof Error && error.name === 'QuotaExceededError')) {
+        console.error('Received API Error:', error);
+      }
+
+      return throwError(() => error);
     });
   }
 }

@@ -1,3 +1,5 @@
+import { LocalStorage } from '../../../utils/local-storage.util';
+
 export const StoragePrefixes = {
   RecentlyFinished: 'recentlyFinished',
   RecentlyUpdated: 'recentlyUpdated',
@@ -24,31 +26,10 @@ const getPrefixedKey = (prefix: string, key: string): string => {
   return `${prefix}_${key}`;
 };
 
-const getItem = <T>(key: string, fallback?: T): T | undefined => {
-  const rawValue = localStorage.getItem(key);
-  return rawValue ? JSON.parse(rawValue) : fallback;
-};
-
-const setItem = <T>(key: string, value: T): void => {
-  const isSet =
-    !(Array.isArray(value) && value.length === 0) &&
-    value !== undefined &&
-    value !== null;
-
-  if (isSet) {
-    localStorage.setItem(key, JSON.stringify(value));
-  } else {
-    removeItem(key);
-  }
-};
-
-const removeItem = (key: string): void => {
-  localStorage.removeItem(key);
-};
-
-const clear = () => {
-  return localStorage.clear();
-};
+const getItem = LocalStorage.getItem;
+const setItem = LocalStorage.setItem;
+const removeItem = LocalStorage.removeItem;
+const clear = LocalStorage.clear;
 
 export const storageService = {
   getPrefixedKey,

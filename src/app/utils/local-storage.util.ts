@@ -1,22 +1,44 @@
 export class LocalStorage {
-  static setString(key: string, value: string) {
-    localStorage.setItem(key, value);
+  static setItem<T = string>(key: string, json: T) {
+    const isSet =
+      !(Array.isArray(json) && json.length === 0) &&
+      json !== undefined &&
+      json !== null;
+
+    if (!isSet) {
+      LocalStorage.removeItem(key);
+      return;
+    }
+
+    try {
+      localStorage.setItem(key, LocalStorage.encode(json));
+    } catch (error) {
+      if (error instanceof Error && error.name === 'QuotaExceededError') {
+        console.warn(error.message);
+      } else {
+        throw error;
+      }
+    }
   }
 
-  static getString(key: string) {
-    return localStorage.getItem(key);
+  static getItem<T = string>(key: string, fallback?: T): T | undefined {
+    const jsonString = localStorage.getItem(key);
+    return jsonString ? LocalStorage.decode<T>(jsonString) : fallback;
   }
 
-  static remove(key: string) {
+  static removeItem(key: string) {
     localStorage.removeItem(key);
   }
 
-  static setObject<T>(key: string, json: T) {
-    localStorage.setItem(key, JSON.stringify(json));
+  static clear() {
+    localStorage.clear();
   }
 
-  static getObject<T>(key: string) {
-    const jsonString = localStorage.getItem(key);
-    return jsonString && (JSON.parse(jsonString) as T);
+  static encode<T = string>(value: T): string {
+    return JSON.stringify(value);
+  }
+
+  static decode<T = string>(value: string): T | undefined {
+    return value ? (JSON.parse(value) as T) : undefined;
   }
 }

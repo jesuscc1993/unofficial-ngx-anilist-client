@@ -46,31 +46,31 @@ export class AuthService {
 
   private setAccessToken(accessToken: string) {
     this.authStore.setAccessToken(accessToken);
-    LocalStorage.setString(StorageKeys.AccessToken, accessToken);
+    LocalStorage.setItem(StorageKeys.AccessToken, accessToken);
   }
   private getAccessToken() {
-    const accessToken = LocalStorage.getString(StorageKeys.AccessToken);
+    const accessToken = LocalStorage.getItem(StorageKeys.AccessToken);
     if (accessToken) {
       this.authStore.setAccessToken(accessToken);
     }
   }
   private removeAccessToken() {
     this.authStore.removeAccessToken();
-    LocalStorage.remove(StorageKeys.AccessToken);
+    LocalStorage.removeItem(StorageKeys.AccessToken);
   }
 
   private setUser(user: User) {
     this.authStore.setUser(user);
-    LocalStorage.setObject(StorageKeys.UserData, user);
+    LocalStorage.setItem(StorageKeys.UserData, user);
   }
   private getUser() {
-    const user = LocalStorage.getObject<User>(StorageKeys.UserData);
+    const user = LocalStorage.getItem<User>(StorageKeys.UserData);
     if (user) {
       this.authStore.setUser(user);
     }
   }
   private removeUser() {
     this.authStore.removeUser();
-    LocalStorage.remove(StorageKeys.UserData);
+    LocalStorage.removeItem(StorageKeys.UserData);
   }
 }
