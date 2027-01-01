@@ -9,6 +9,7 @@ import { MangaCommands } from './modules/manga/commands/manga.commands';
 import { AuthCommands } from './modules/shared/commands/auth.commands';
 import { AuthStore } from './modules/shared/store/auth.store';
 import { User } from './modules/shared/types/anilist/user.types';
+import { LocalStorage } from './utils/local-storage.util';
 
 @Component({
   selector: 'mt-root',
@@ -24,6 +25,8 @@ export class AppComponent implements OnInit {
   error?: Error;
 
   ngOnInit() {
+    LocalStorage.clearExpired();
+
     this.authStore
       .onUserChange()
       .pipe(tap((user?: User) => this.onUserChange(user)))

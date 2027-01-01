@@ -41,4 +41,17 @@ export class LocalStorage {
   static decode<T = string>(value: string): T | undefined {
     return value ? (JSON.parse(value) as T) : undefined;
   }
+
+  static clearExpired() {
+    Object.keys(localStorage)
+      .filter((key) => key.startsWith('@ttl-'))
+      .forEach((ttlKey) => {
+        const expiresAt = Number(LocalStorage.getItem(ttlKey));
+        if (!expiresAt || expiresAt <= Date.now()) {
+          const cacheKey = ttlKey.replace('@ttl-', '@cache-');
+          LocalStorage.removeItem(cacheKey);
+          LocalStorage.removeItem(ttlKey);
+        }
+      });
+  }
 }
